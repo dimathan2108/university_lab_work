@@ -1,0 +1,154 @@
+.macro exit_program
+li $v0, 10
+syscall
+.end_macro
+
+.macro print_char (%x)
+li $v0, 11
+addi $a0, $zero, %x
+syscall
+.end_macro
+
+.macro print_int (%x)
+li $v0, 1 
+add $a0, $zero, %x 
+syscall
+.end_macro
+
+
+.text
+.globl my_main
+my_main:
+	#s0 = first array size. s1 = first array address. 
+	#s2 holds second array size. s3 = second array address. 
+	#s4 = merged array size. s5 = merged array address.
+	li $v0, 5	#get first array size
+	syscall
+	move $s0, $v0
+	sll $a0, $s0, 2	#allocate memory for first array and store its address
+	li $v0, 9
+	syscall
+	move $s1, $v0
+	beqz $s0, second_array
+	
+	move $t0, $s1 #t0 = temporary register to save array address for use in loop
+	li $t1, 0 #counter for condition check, exits loop if t1 equal to array size
+	initialize_first_array:
+		li $v0, 5
+		syscall
+		sw $v0, 0 ($t0)
+		addi $t0, $t0, 4
+		addi $t1, $t1, 1
+		bne $t1, $s0, initialize_first_array
+
+second_array:
+	li $v0, 5	
+	syscall
+	move $s2, $v0
+	sll $a0, $s2, 2	
+	li $v0, 9
+	syscall
+	move $s3, $v0
+	beqz $s2, continue
+	
+	move $t0, $s3
+	li $t1, 0 
+	initialize_second_array:
+		li $v0, 5
+		syscall
+		sw $v0, 0 ($t0)
+		addi $t0, $t0, 4
+		addi $t1, $t1, 1
+		bne $t1, $s2, initialize_second_array
+continue:	
+add $s4, $s0, $s2	#allocate memory for merged array
+sll $a0, $s4, 2
+li $v0, 9
+syscall
+move $s5, $v0	#set arguments for merge function
+addi $sp, $sp, -4
+sw $s5, 0 ($sp)
+move $a0, $s0
+move $a1, $s1
+move $a2, $s2
+move $a3, $s3
+jal merge_lists
+
+move $a0, $s4
+move $a1, $s5
+jal print_out
+exit_program
+
+#Function that merges two sorted lists
+merge_lists:
+li $t0, 0	#t0, t1 used to load words from both arrays for comparison, before deciding which to put first in the new merged array
+li $t1, 0
+move $t2, $a1	#t2, t3, t4 used to store array addresses as we move from one element to the next
+move $t3, $a3
+lw $t4, 0 ($sp)
+addi $sp, $sp, 4
+li $t5, 0	#t5, t6 used as conditions to exit loop
+li $t6, 0
+	merge_loop:		
+		lw $t0, 0 ($t2)
+		lw $t1, 0 ($t3)
+		
+		beq $t5, $a0, take_from_second_array	#if we reached end of an array, there's no elements left to take, go to other array
+		beq $t6, $a2, take_from_first_array
+		
+		bgt $t0, $t1, take_from_second_array #general comparison when we haven't reached the end of either array
+		
+		take_from_first_array:
+			sw $t0, 0 ($t4)
+			addi $t5, $t5, 1
+			addi $t4, $t4, 4
+			beq $t5, $a0, merge_loop	#if we reached the end of array, no need to increment address
+			addi $t2, $t2, 4	#moving address to show the next word
+			j merge_loop
+		take_from_second_array:
+			beq $t6, $a2, end_merge_loop
+			sw $t1, 0 ($t4)
+			addi $t6, $t6, 1
+			addi $t4, $t4, 4
+			beq $t6, $a2, merge_loop
+			addi $t3, $t3, 4
+			j merge_loop			
+	end_merge_loop:
+		jr $ra
+
+#Function that prints final merged sorted array
+print_out:
+move $t0, $a0
+move $t1, $a1
+li $t2, 0	#t2 = array integer
+li $t3, 0	#t3 = i in loop, i < array_size
+print_char('{')
+
+	beqz $t0, end_print_loop	#if both arrays were null, don't print any number, exit loop
+	print_loop:
+		lw $t2, 0 ($t1)
+		addi $t1, $t1, 4
+		addi $t3, $t3, 1
+		print_int($t2)
+		beq $t3, $t0, end_print_loop
+		print_char (',')
+		j print_loop
+	
+	end_print_loop:
+		print_char('}')
+		jr $ra
+			
+#C code:
+#if (array1[i] < array2[j]) {
+# array3[k] = array1[i];
+# i++,k++;
+# }
+# else {
+# array3[k] = array1[j];
+# j++,k++;
+#}
+
+	
+
+	
+	

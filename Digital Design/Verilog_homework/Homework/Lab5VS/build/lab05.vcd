@@ -1,0 +1,71 @@
+$date
+	Wed Nov 24 21:36:48 2021
+$end
+$version
+	Icarus Verilog
+$end
+$timescale
+	1s
+$end
+$scope module t_clc_2 $end
+$var wire 1 ! F $end
+$var reg 1 " A $end
+$var reg 1 # B $end
+$var reg 1 $ C $end
+$scope module dut $end
+$var wire 1 " A $end
+$var wire 1 # B $end
+$var wire 1 $ C $end
+$var wire 1 ! F $end
+$var wire 1 % w1 $end
+$var wire 1 & w2 $end
+$var wire 1 ' w3 $end
+$var wire 1 ( w4 $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+#0
+$dumpvars
+1(
+1'
+1&
+1%
+0$
+0#
+0"
+1!
+$end
+#50
+0'
+1$
+#100
+1'
+0&
+0$
+1#
+#150
+0!
+0(
+0'
+1$
+#200
+1(
+1'
+1&
+0%
+0$
+0#
+1"
+#250
+0'
+1$
+#300
+1'
+0&
+0$
+1#
+#350
+0(
+0'
+1$
+#450

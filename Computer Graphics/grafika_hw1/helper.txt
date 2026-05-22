@@ -1,0 +1,88 @@
+check if x0 > x1 in the given interval, swap points if so
+find derivative y' = 2ax and calculate for all x
+split x values into groups based on derivative value:
+if for x, y'<-1, group1
+if for x, y'>=-1 and y' < 0, group2
+if for x, y'>=0 and y'<=1, group3
+if for x, y'>1, group4
+
+repeat:
+if group1, call function a_greater_than_1_negative
+else if group2, call function a_smaller_than_1_negative
+else if group3, call function a_smaller_than_1_positive
+else if group4, call function a_greater_than_1_positive
+until y = a*x1^2 + b or x = x1
+
+function a_smaller_than_1_positive (xstart, xend) {
+    sum = 4a*xstart + 2a - 1
+    ystart = a*xstart^2 + b
+    draw(xstart,ystart)
+
+    while (xstart < xend) {
+        if (sum < 0) {
+            sum += 4a*xstart + 6a - 2
+            y++
+        }
+        else {
+            sum += 4a*xstart + 6a
+        }
+        x++
+        draw(x,y)
+    }
+}
+
+function a_smaller_than_1_negative ( xstart, xend) {
+    sum = 4a*xstart + 2a + 1
+    ystart = a*xstart^2 + b
+    draw(xstart,ystart)
+
+    while (xstart < xend) {
+        if (sum >= 0) {
+            sum += 4a*xstart + 6a + 2
+            y--
+        }
+        else {
+            sum += 4a*xstart + 6a
+        }
+        x++
+        draw(x,y)
+    }
+}
+
+function a_greater_than_1_positive ( xstart, xend) {
+    ystart =  a*xstart^2 + b
+    yend = a*xend^2 + b
+    draw(xstart,ystart)
+    sum = 4a*xstart + a - 4
+
+    while (ystart < yend) {
+        if (sum >= 0) {
+            sum += 8a*xstart + 8a - 4
+            x++
+        }
+        else {
+            sum += -4
+        }
+        y++
+        draw(x,y)
+    }
+}
+
+function a_greater_than_1_negative ( xstart, xend) {
+    ystart =  a*xstart^2 + b
+    yend = a*xend^2 + b
+    draw(xstart,ystart)
+    sum = 4a*xstart + a + 4
+
+    while (ystart > yend) {
+        if (sum >= 0) {
+            sum += 8a*xstart + 8a + 4
+            x++
+        }
+        else {
+            sum += 4
+        }
+        y--
+        draw(x,y)
+    }
+}

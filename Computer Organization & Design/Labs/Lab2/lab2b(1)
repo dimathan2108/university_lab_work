@@ -1,0 +1,82 @@
+.data
+array:
+	.byte 0x70,0x8C,0xF3,0x82,0x1B,0x9D,0x52,0x3C,0x46
+.macro read_integer
+li $v0, 5
+syscall
+.end_macro
+
+.macro exit_program
+li $v0, 10
+syscall
+.end_macro
+
+.macro print_int(%x) 
+li $v0, 1 
+add $a0, $zero, %x 
+syscall
+.end_macro
+
+
+.text
+.globl my_main
+my_main:
+#Registers s0, s1, s2 used to store array address pointer, offset and amount of bits
+read_integer
+move $s0, $v0
+read_integer
+move $s1, $v0
+read_integer
+move $s2, $v0
+
+move $a0, $s0	#a0 = pointer
+move $a1, $s1	#a1 = bit offset
+move $a2, $s2	#a2 = total number of bits we want to extract
+jal bits_read
+print_int($v1)
+exit_program
+
+#Function that extracts bits from memory data, starting and end point given by the user (max amount 32bits)
+bits_read:
+move $t0, $a0	#t0 = array position address
+li $t1, 0	#t1 = temporary register to load byte
+li $t2, 0	#t2 = number of bits that have been extracted so far
+li $t3, 0	#t3 = value that shows needed amount of left-shifting per iteration
+li $t4, 0x00000020	#t4 = 32, useful value for various operations since registers are 32bit
+li $v1, 0	#result to pass to main
+
+addi $t3, $a1, 24	#We will be using left shift operator and bitwise OR to extract the bits we want. This value is so we can toss the MSBs of the first byte by full left-shifting until we only have the bits we need
+sub $t2, $t4, $t3	#calculate number of bits extracted on first iteration
+loop:
+	lbu $t1, array($t0)
+	sllv $t1, $t1, $t3
+	or $v1, $v1, $t1
+	addi $t0, $t0, 1
+	
+	beq $t2, $a2, get_result
+	
+	addi $t2, $t2, 8
+	bgt $t2, $a2, end_reached	#after first iteration, assume we'll be extracting full bytes (8 bits). When we reach a byte where we need to extract less bits, we've reached the last byte
+	subi $t3, $t3, 8
+	j loop
+	
+	end_reached:
+	move $t2, $a2
+	subi $t3, $t3, 8
+	j loop
+		
+get_result:	
+sub $t4, $t4, $a2
+srlv $v1, $v1, $t4	#Adjust final value by full right-shifting with the proper amount of bits (32bits minus the number of bits we extracted and had full left-shifted)
+jr $ra	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	

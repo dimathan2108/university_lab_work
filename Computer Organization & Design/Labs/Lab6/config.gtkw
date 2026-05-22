@@ -1,0 +1,137 @@
+[*]
+[*] GTKWave Analyzer v3.3.100 (w)1999-2019 BSI
+[*] Wed Nov 30 22:12:38 2022
+[*]
+[dumpfile] "D:\Sxoli\2o_etos\Organwsh_HY\Labs\Lab6\tb_dumpfile.vcd"
+[dumpfile_mtime] "Wed Nov 30 19:36:22 2022"
+[dumpfile_size] 62360
+[savefile] "D:\Sxoli\2o_etos\Organwsh_HY\Labs\Lab6\config.gtkw"
+[timestart] 77200
+[size] 1920 1017
+[pos] -1 -1
+*-14.835887 158900 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+[treeopen] cpu_tb.
+[treeopen] cpu_tb.cpu0.
+[sst_width] 277
+[signals_width] 308
+[sst_expanded] 1
+[sst_vpaned_height] 300
+@28
+cpu_tb.cpu0.clock
+cpu_tb.cpu0.reset
+@200
+-IF unit
+@29
+cpu_tb.cpu0.PCSrc
+@22
+cpu_tb.cpu0.PC[31:0]
+cpu_tb.cpu0.cpu_IMem.addr[31:0]
+cpu_tb.cpu0.instr[31:0]
+@200
+-IF/ID registers
+@22
+cpu_tb.cpu0.IFID_PCplus4[31:0]
+cpu_tb.cpu0.IFID_instr[31:0]
+@200
+----
+-ID unit
+@22
+cpu_tb.cpu0.instr_rs[4:0]
+cpu_tb.cpu0.instr_rt[4:0]
+cpu_tb.cpu0.instr_rd[4:0]
+cpu_tb.cpu0.imm[15:0]
+cpu_tb.cpu0.signExtend[31:0]
+@200
+-ID\Stall
+@28
+cpu_tb.cpu0.stall_unit.IDEX_MemRead
+@22
+cpu_tb.cpu0.stall_unit.IDEX_RegRt[4:0]
+@28
+cpu_tb.cpu0.stall_unit.IFIDwrite
+cpu_tb.cpu0.stall_unit.NOP_bubble
+cpu_tb.cpu0.stall_unit.PCwrite
+@200
+-ID unit\Regfile
+@28
+cpu_tb.cpu0.clock
+@22
+cpu_tb.cpu0.cpu_regs.raA[4:0]
+cpu_tb.cpu0.cpu_regs.raB[4:0]
+cpu_tb.cpu0.cpu_regs.rdA[31:0]
+cpu_tb.cpu0.cpu_regs.rdB[31:0]
+@200
+-ID unit\Control
+@28
+cpu_tb.cpu0.control_main.RegDst
+cpu_tb.cpu0.control_main.RegWrite
+cpu_tb.cpu0.control_main.ALUSrc
+cpu_tb.cpu0.control_main.MemToReg
+cpu_tb.cpu0.control_main.MemRead
+cpu_tb.cpu0.control_main.MemWrite
+cpu_tb.cpu0.control_main.ALUcntrl[1:0]
+@200
+-ID/EX registers
+@22
+cpu_tb.cpu0.IDEX_instr_rs[4:0]
+cpu_tb.cpu0.IDEX_instr_rt[4:0]
+cpu_tb.cpu0.IDEX_instr_rd[4:0]
+cpu_tb.cpu0.IDEX_rdA[31:0]
+cpu_tb.cpu0.IDEX_rdB[31:0]
+@28
+cpu_tb.cpu0.IDEX_RegDst
+cpu_tb.cpu0.IDEX_RegWrite
+cpu_tb.cpu0.IDEX_ALUSrc
+cpu_tb.cpu0.IDEX_MemToReg
+cpu_tb.cpu0.IDEX_MemRead
+cpu_tb.cpu0.IDEX_MemWrite
+@200
+----
+-EX unit
+@22
+cpu_tb.cpu0.ALUInA[31:0]
+cpu_tb.cpu0.ALUInB[31:0]
+cpu_tb.cpu0.cpu_alu.shamt[4:0]
+cpu_tb.cpu0.ALUOut[31:0]
+@200
+-EX/MEM registers
+@22
+cpu_tb.cpu0.EXMEM_ALUOut[31:0]
+@28
+cpu_tb.cpu0.EXMEM_MemToReg
+cpu_tb.cpu0.EXMEM_MemRead
+cpu_tb.cpu0.EXMEM_MemWrite
+@22
+cpu_tb.cpu0.EXMEM_MemWriteData[31:0]
+@28
+cpu_tb.cpu0.EXMEM_RegWrite
+@22
+cpu_tb.cpu0.EXMEM_RegWriteAddr[4:0]
+@28
+cpu_tb.cpu0.EXMEM_Zero
+@200
+----
+-MEM unit
+@28
+cpu_tb.cpu0.cpu_DMem.clock
+@22
+cpu_tb.cpu0.cpu_DMem.din[31:0]
+cpu_tb.cpu0.cpu_DMem.dout[31:0]
+@200
+-MEM/WB registers
+@22
+cpu_tb.cpu0.MEMWB_ALUOut[31:0]
+cpu_tb.cpu0.MEMWB_DMemOut[31:0]
+@28
+cpu_tb.cpu0.MEMWB_MemToReg
+cpu_tb.cpu0.MEMWB_RegWrite
+@22
+cpu_tb.cpu0.MEMWB_RegWriteAddr[4:0]
+@200
+----
+-WB unit
+@22
+cpu_tb.cpu0.cpu_regs.wa[4:0]
+cpu_tb.cpu0.cpu_regs.wd[31:0]
+[pattern_trace] 1
+[pattern_trace] 0

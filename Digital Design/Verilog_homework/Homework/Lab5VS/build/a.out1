@@ -1,0 +1,13 @@
+**** module/scope: t_clc_2
+     Flip-Flops   : 0
+     Logic Gates  : 0
+     LOG[13]: 1 unaccounted
+     LOG[14]: 1 unaccounted
+**** module/scope: t_clc_2.dut
+     Flip-Flops   : 0
+     Logic Gates  : 5
+**** TOTALS
+     Flip-Flops   : 0
+     Logic Gates  : 5
+     LOG[13]: 1 unaccounted
+     LOG[14]: 1 unaccounted

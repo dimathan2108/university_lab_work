@@ -1,0 +1,13 @@
+**** module/scope: t_decoder_3x8
+     Flip-Flops   : 0
+     Logic Gates  : 0
+     LOG[13]: 1 unaccounted
+     LOG[14]: 1 unaccounted
+**** module/scope: t_decoder_3x8.dut
+     Flip-Flops   : 0
+     Logic Gates  : 36
+**** TOTALS
+     Flip-Flops   : 0
+     Logic Gates  : 36
+     LOG[13]: 1 unaccounted
+     LOG[14]: 1 unaccounted

@@ -1,0 +1,12 @@
+*PMOS 0.18u I-D characteristics
+Vds 1 0
+Vgs 2 0
+M1 1 2 0 0 PMOS W = 1u, L = 0.18u
+
+.INC "tsmc018.sp"
+.TEMP 70
+.DC Vds -1.8 0 0.05 Vgs -1.8 0 0.2
+.PROBE ID(M1)
+.END
+
+

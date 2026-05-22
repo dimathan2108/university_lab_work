@@ -1,0 +1,58 @@
+module ALU (out, zero, inA, inB, op);
+  parameter N = 8;
+  output reg [N-1:0] out;
+  output reg zero;
+  input  [N-1:0] inA, inB;
+  input    [3:0] op;
+
+ // PLACE YOUR VERILOG CODE HERE
+ parameter AND = 4'd0,
+           OR  = 1,
+           ADD = 2,
+           SUB = 6,
+           SLT = 7,
+           NOR = 12;
+
+  always @ (op)
+  begin
+    case (op)
+      AND:  out = inA & inB;
+      OR:   out = inA | inB;
+      ADD:  out = inA + inB;
+      SUB:  out = inA - inB;
+      SLT:  out = ((inA < inB) ? 1:0);
+      NOR:  out = ~ (inA || inB);
+      default:  out = 8'dX;
+    endcase
+    zero = (!out) ? 1:0;
+  end
+endmodule
+
+
+
+module t_ALU;
+    parameter N = 8;
+    wire [N-1:0] out;
+    wire zero;
+    reg  [N-1:0] inA, inB;
+    reg    [3:0] op;
+
+    ALU dut1(out,zero,inA,inB,op);
+
+    initial begin
+        $dumpfile("personal_test.vcd");
+        $dumpvars(0, t_ALU);
+        #0 inA = 3;
+        #0 inB = 2;
+        #5 op = 0;
+        #5 op = 1;
+        #5 op = 2;
+        #5 op = 6;
+        #5 op = 7;
+        #5 op = 12;
+        #5 op = 15;
+        #5 op = 4;
+    end
+
+    initial $monitor("op = %d, out = %b, zero = %d, inA = %b, inB = %b", op, out, zero, inA, inB);
+endmodule

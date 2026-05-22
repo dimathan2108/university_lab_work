@@ -1,0 +1,30 @@
+Ask2
+M1 4 2 3 3 NMOS W = 28.42u L = 0.25u
+
+*Node 5 = AC output
+*Node 4 = DC output
+Rsig 98 1 10k
+Cci 1 2 10u
+
+Rg1 99 2 1.565meg
+Rg2 2 0 1.7meg
+
+Rd 99 4 2.072k
+Cco 4 5 10u
+Rload 5 0 50k
+
+Rs 3 0 1.261k
+Cs 3 0 0
+
+Vdd 99 0 DC 2.5
+*Vin 98 0 DC 0
+*Vin 98 0 SINE(0 0.025 10k)
+*Vin 98 0 PULSE(-0.03 0.03 0.05m 0.05m 0 0.1m)
+*Vin 98 0 DC 0Vdc AC 1Vac
+
+*.OP
+*.TRAN 0.0001n 0.5ms
+.ac dec 1000 10m 10g
+*.PROBE V(2),V(3),V(4),Id(M1)
+.inc "tsmc025.sp"
+.END

@@ -1,0 +1,54 @@
+**** module/scope: bypass
+     Flip-Flops   : 0
+     Logic Gates  : 138
+     EQUALITY[5]: 10 units
+     MUX[2]: 8 slices
+     LOG[13]: 1 unaccounted
+     LOG[14]: 1 unaccounted
+**** TOTALS
+     Flip-Flops   : 0
+     Logic Gates  : 138
+     EQUALITY[5]: 10 units
+     MUX[2]: 8 slices
+     LOG[13]: 1 unaccounted
+     LOG[14]: 1 unaccounted
+**** module/scope: control_alu
+     Flip-Flops   : 0
+     Logic Gates  : 0
+     LPM[5]: 2 unaccounted
+     LOG[13]: 1 unaccounted
+     LOG[14]: 1 unaccounted
+**** TOTALS
+     Flip-Flops   : 0
+     Logic Gates  : 0
+     LPM[5]: 2 unaccounted
+     LOG[13]: 1 unaccounted
+     LOG[14]: 1 unaccounted
+**** module/scope: control_main
+     Flip-Flops   : 0
+     Logic Gates  : 0
+     LPM[5]: 10 unaccounted
+     LOG[13]: 1 unaccounted
+     LOG[14]: 1 unaccounted
+**** TOTALS
+     Flip-Flops   : 0
+     Logic Gates  : 0
+     LPM[5]: 10 unaccounted
+     LOG[13]: 1 unaccounted
+     LOG[14]: 1 unaccounted
+**** module/scope: stall_flush
+     Flip-Flops   : 0
+     Logic Gates  : 89
+     EQUALITY[5]: 2 units
+     EQUALITY[6]: 1 units
+     MUX[2]: 20 slices
+     LOG[13]: 1 unaccounted
+     LOG[14]: 1 unaccounted
+**** TOTALS
+     Flip-Flops   : 0
+     Logic Gates  : 89
+     EQUALITY[5]: 2 units
+     EQUALITY[6]: 1 units
+     MUX[2]: 20 slices
+     LOG[13]: 1 unaccounted
+     LOG[14]: 1 unaccounted

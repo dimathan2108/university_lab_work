@@ -1,0 +1,13 @@
+**** module/scope: t_mux_4bit_2x1
+     Flip-Flops   : 0
+     Logic Gates  : 0
+     LOG[13]: 1 unaccounted
+     LOG[14]: 1 unaccounted
+**** module/scope: t_mux_4bit_2x1.dut
+     Flip-Flops   : 0
+     Logic Gates  : 16
+**** TOTALS
+     Flip-Flops   : 0
+     Logic Gates  : 16
+     LOG[13]: 1 unaccounted
+     LOG[14]: 1 unaccounted

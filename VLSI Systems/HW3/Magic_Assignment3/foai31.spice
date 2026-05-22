@@ -1,0 +1,65 @@
+* SPICE3 file created from foai31.ext - technology: scmos
+
+M1000 a_n8_7# b_in gnd gnd CMOSN w=8u l=2u
+M1002 out d_in a_n8_7# gnd CMOSN w=8u l=2u
+M1004 out c_in a_n8_7# gnd CMOSN w=8u l=2u
+M1007 out a_in a_n8_7# gnd CMOSN w=8u l=2u
+
+M1001 a_13_55# c_in a_3_55# vdd CMOSP w=30u l=2u
+M1003 out d_in a_13_55# vdd CMOSP w=30u l=2u
+M1005 out b_in vdd vdd CMOSP w=10u l=2u
+M1006 a_3_55# a_in vdd vdd CMOSP w=30u l=2u
+
+vdd vdd 0 DC 2.5
+
+VinA a_in 0 PULSE (0 2.5 5n 2n 2n 40n 80n)
+VinB b_in 0 PULSE (0 2.5 5n 2n 2n 20n 40n)
+VinC c_in 0 PULSE (0 2.5 5n 2n 2n 10n 20n)
+VinD d_in 0 PULSE (0 2.5 5n 2n 2n 5n 10n)
+
+.TRAN 0.001n 85n
+
+.control
+run
+plot v(a_in)
+plot v(b_in)
+plot v(c_in)
+plot v(d_in)
+plot v(out)
+.endc
+
+*C0 a_n8_7# gnd 7.14fF
+*C1 out 0 20.87fF
+*C2 d_in 0 8.67fF
+*C3 c_in 0 8.86fF
+*C4 a_in 0 8.86fF
+*C5 b_in 0 8.67fF
+
+*                                                                               
+* DATE: Jun 11/01                                                               
+* LOT: T14Y                  WAF: 03                                            
+* DIE: N_Area_Fring          DEV: N3740/10                                      
+* Temp= 27                                                                      
+.MODEL CMOSN NMOS (                                 LEVEL  = 3                  
++ TOX    = 5.7E-9          NSUB   = 1E17            GAMMA  = 0.4317311          
++ PHI    = 0.7             VTO    = 0.4238252       DELTA  = 0                  
++ UO     = 425.6466519     ETA    = 0               THETA  = 0.1754054          
++ KP     = 2.501048E-4     VMAX   = 8.287851E4      KAPPA  = 0.1686779          
++ RSH    = 4.062439E-3     NFS    = 1E12            TPG    = 1                  
++ XJ     = 3E-7            LD     = 3.162278E-11    WD     = 1.232881E-8        
++ CGDO   = 6.2E-10         CGSO   = 6.2E-10         CGBO   = 1E-10              
++ CJ     = 1.81211E-3      PB     = 0.5             MJ     = 0.3282553          
++ CJSW   = 5.341337E-10    MJSW   = 0.5             )                           
+
+.MODEL CMOSP PMOS (                                 LEVEL  = 3                  
++ TOX    = 5.7E-9          NSUB   = 1E17            GAMMA  = 0.6348369          
++ PHI    = 0.7             VTO    = -0.5536085      DELTA  = 0                  
++ UO     = 250             ETA    = 0               THETA  = 0.1573195          
++ KP     = 5.194153E-5     VMAX   = 2.295325E5      KAPPA  = 0.7448494          
++ RSH    = 30.0776952      NFS    = 1E12            TPG    = -1                 
++ XJ     = 2E-7            LD     = 9.968346E-13    WD     = 5.475113E-9        
++ CGDO   = 6.66E-10        CGSO   = 6.66E-10        CGBO   = 1E-10              
++ CJ     = 1.893569E-3     PB     = 0.9906013       MJ     = 0.4664287          
++ CJSW   = 3.625544E-10    MJSW   = 0.5             )                           
+*
+.end

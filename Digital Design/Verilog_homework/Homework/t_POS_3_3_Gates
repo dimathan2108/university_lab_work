@@ -1,0 +1,101 @@
+#! /c/Source/iverilog-install/bin/vvp
+:ivl_version "12.0 (devel)" "(s20150603-1110-g18392a46)";
+:ivl_delay_selection "TYPICAL";
+:vpi_time_precision + 0;
+:vpi_module "D:\Sxoli\Proto_etos\Psifiaki\Verilog\iverilog\lib\ivl\system.vpi";
+:vpi_module "D:\Sxoli\Proto_etos\Psifiaki\Verilog\iverilog\lib\ivl\vhdl_sys.vpi";
+:vpi_module "D:\Sxoli\Proto_etos\Psifiaki\Verilog\iverilog\lib\ivl\vhdl_textio.vpi";
+:vpi_module "D:\Sxoli\Proto_etos\Psifiaki\Verilog\iverilog\lib\ivl\v2005_math.vpi";
+:vpi_module "D:\Sxoli\Proto_etos\Psifiaki\Verilog\iverilog\lib\ivl\va_math.vpi";
+S_0000020a2b2da720 .scope module, "t_POS_Circuit_Gates" "t_POS_Circuit_Gates" 2 13;
+ .timescale 0 0;
+v0000020a2b2d6a80_0 .var "A", 0 0;
+v0000020a2b2d6b20_0 .var "B", 0 0;
+v0000020a2b2d6bc0_0 .var "C", 0 0;
+v0000020a2b2db6d0_0 .net "O", 0 0, L_0000020a2b2db8c0;  1 drivers
+S_0000020a2b2da8b0 .scope module, "dut" "POS_Circuit_Gates" 2 17, 2 1 0, S_0000020a2b2da720;
+ .timescale 0 0;
+    .port_info 0 /INPUT 1 "A";
+    .port_info 1 /INPUT 1 "B";
+    .port_info 2 /INPUT 1 "C";
+    .port_info 3 /OUTPUT 1 "O";
+L_0000020a2b2db770 .functor NOT 1, v0000020a2b2d6a80_0, C4<0>, C4<0>, C4<0>;
+L_0000020a2b2db7e0 .functor OR 1, L_0000020a2b2db770, v0000020a2b2d6b20_0, v0000020a2b2d6bc0_0, C4<0>;
+L_0000020a2b2db850 .functor OR 1, v0000020a2b2d6a80_0, v0000020a2b2d6b20_0, v0000020a2b2d6bc0_0, C4<0>;
+L_0000020a2b2db8c0 .functor AND 1, L_0000020a2b2db7e0, L_0000020a2b2db850, C4<1>, C4<1>;
+v0000020a2b2daa40_0 .net "A", 0 0, v0000020a2b2d6a80_0;  1 drivers
+v0000020a2b156db0_0 .net "B", 0 0, v0000020a2b2d6b20_0;  1 drivers
+v0000020a2b2d6760_0 .net "C", 0 0, v0000020a2b2d6bc0_0;  1 drivers
+v0000020a2b2d6800_0 .net "O", 0 0, L_0000020a2b2db8c0;  alias, 1 drivers
+v0000020a2b2d68a0_0 .net "w1", 0 0, L_0000020a2b2db770;  1 drivers
+v0000020a2b2d6940_0 .net "w2", 0 0, L_0000020a2b2db7e0;  1 drivers
+v0000020a2b2d69e0_0 .net "w3", 0 0, L_0000020a2b2db850;  1 drivers
+    .scope S_0000020a2b2da720;
+T_0 ;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0000020a2b2d6a80_0, 0, 1;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0000020a2b2d6b20_0, 0, 1;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0000020a2b2d6bc0_0, 0, 1;
+    %delay 100, 0;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0000020a2b2d6a80_0, 0, 1;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0000020a2b2d6b20_0, 0, 1;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0000020a2b2d6bc0_0, 0, 1;
+    %delay 100, 0;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0000020a2b2d6a80_0, 0, 1;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0000020a2b2d6b20_0, 0, 1;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0000020a2b2d6bc0_0, 0, 1;
+    %delay 100, 0;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0000020a2b2d6a80_0, 0, 1;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0000020a2b2d6b20_0, 0, 1;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0000020a2b2d6bc0_0, 0, 1;
+    %delay 100, 0;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0000020a2b2d6a80_0, 0, 1;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0000020a2b2d6b20_0, 0, 1;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0000020a2b2d6bc0_0, 0, 1;
+    %delay 100, 0;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0000020a2b2d6a80_0, 0, 1;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0000020a2b2d6b20_0, 0, 1;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0000020a2b2d6bc0_0, 0, 1;
+    %delay 100, 0;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0000020a2b2d6a80_0, 0, 1;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0000020a2b2d6b20_0, 0, 1;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0000020a2b2d6bc0_0, 0, 1;
+    %delay 100, 0;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0000020a2b2d6a80_0, 0, 1;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0000020a2b2d6b20_0, 0, 1;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0000020a2b2d6bc0_0, 0, 1;
+    %end;
+    .thread T_0;
+    .scope S_0000020a2b2da720;
+T_1 ;
+    %vpi_call 2 31 "$monitor", "A = %b, B = %b, C = %b, O = %b", v0000020a2b2d6a80_0, v0000020a2b2d6b20_0, v0000020a2b2d6bc0_0, v0000020a2b2db6d0_0 {0 0 0};
+    %end;
+    .thread T_1;
+# The file index is used to find the file name in the following table.
+:file_names 3;
+    "N/A";
+    "<interactive>";
+    "t_POS_3_3_Gates.v";

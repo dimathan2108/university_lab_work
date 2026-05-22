@@ -1,0 +1,138 @@
+.data
+iteration: .asciiz "\n\nIteration "
+first_limit: .asciiz "\nPlease give N1:"
+second_limit: .asciiz "\nPlease give N2:"
+user_input: .asciiz "**** user input: "
+final_range: .asciiz "\nThe max final union of ranges is ["
+
+.text
+.globl my_main
+
+my_main:
+li $s0, 0	#final N1, N2 limits after check
+li $s1, 0
+li $s2, 0	#distance between N1,N2
+li $t3, 0 	#Registers t0, t1 will be used to store user-input range limits. Register t2 for distance between new N1,N2. Register t3 for iteration counter
+loop:	
+	j get_limits
+	
+	check_cases:
+	addi $t3, $t3, 1 #increase iteration counter
+	beqz $s1, initialize
+	
+	sub $s2, $s1, $s0	#store distance between current N1,N2
+	sub $t2, $t1, $t0	#store distance between new N1,N2
+	ble $t0, $s0, first_case
+	j second_case
+	
+initialize:
+move $s0, $t0
+move $s1, $t1
+j loop
+
+#case where new N1 is before current N1
+first_case:
+bge $t1, $s1, first_case_complete_overlap #if new N2 is after current N2, then obviously new distance is larger and we adjust accordingly
+bge $t1, $s0, first_case_partial_overlap #if new N2 is between current N1,N2 there's partial overlap and so we take distance between new N1 and current N2
+j no_overlap #if new N2 is before current N1, check which distance is bigger
+
+first_case_complete_overlap:
+move $s1, $t1
+move $s0, $t0
+j loop
+first_case_partial_overlap:
+move $s0, $t0
+j loop
+
+#case where new N1 is after current N1
+second_case:
+ble $t1, $s1, loop #new distance is obviously smaller so no need to change any values
+ble $t0, $s1, second_case_partial_overlap
+j no_overlap
+
+second_case_partial_overlap:
+move $s1, $t1
+j loop
+
+#For both cases, we do the same actions when there's no overlap between ranges
+no_overlap:
+blt $s2, $t2, no_overlap_adjust
+j loop
+no_overlap_adjust:	#adjusting N1,N2 limits if new distance is bigger than current
+move $s0, $t0
+move $s1, $t1
+j loop
+
+get_limits:
+li $v0, 4
+la $a0, iteration
+syscall
+li $v0, 1
+move $a0, $t3
+syscall
+#Ask for and get first range limit.
+li $v0, 4
+la $a0, first_limit
+syscall
+li $v0, 5
+syscall
+move $t0, $v0
+bltz $t0, exit_program
+li $v0, 4
+la $a0, user_input
+syscall
+li $v0, 1
+move $a0, $t0
+syscall
+#Ask for and get second range limit
+li $v0, 4
+la $a0, second_limit
+syscall
+li $v0, 5
+syscall
+move $t1, $v0
+blt $t1, $t0, loop #if N2 < N1, repeat loop again
+li $v0, 4
+la $a0, user_input
+syscall
+li $v0, 1
+move $a0, $t1
+syscall
+j check_cases
+
+#Prints final range and exits program
+exit_program:
+li $v0, 4
+la $a0, final_range
+syscall
+
+li $v0, 1
+move $a0, $s0
+syscall
+
+li $v0, 11
+li $a0, ','
+syscall
+
+li $v0, 1
+move $a0, $s1
+syscall
+
+li $v0, 11
+li $a0, ']'
+syscall
+li $a0, '.'
+syscall
+
+li $v0, 10
+syscall
+
+
+
+
+
+
+
+
+
+

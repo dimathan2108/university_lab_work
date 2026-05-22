@@ -1,0 +1,19 @@
+*NAND2 propagation delay
+M1 4 1 3 0 NMOS W=2u L=0.25u AD=10p AS=10p PD=12u PS=12u
+M2 3 2 0 0 NMOS W=2u L=0.25u AD=10p AS=10p PD=12u PS=12u
+M3 4 1 5 5 PMOS W=4.815u L=0.25u AD=24p AS=24p PD=14.815u PS=14.815u
+M4 4 2 5 5 PMOS W=4.815u L=0.25u AD=24p AS=24p PD=14.815u PS=14.815u
+
+CLx 4 0 0.1p
+Vdd 5 0 DC 2.5
+
+*VinA 1 0 DC 2.5
+VinA 1 0 PULSE (2.5 0 1n 1.5n 1.5n 1.25n 5n)
+
+*VinB 2 0 DC 0
+VinB 2 0 PULSE (0 2.5 3.75n 1.5n 1.5n 1.25n 5n)
+
+.inc "tsmc025.sp"
+.TRAN 0.001n 10n
+.PROBE V(1) V(2) V(3) V(4)
+.END

@@ -1,0 +1,37 @@
+Circuit: *PMOS 0.18u I-D characteristics
+
+Ignoring BSIM parameter XL
+Ignoring BSIM parameter XW
+Warning: Pd = 0 is less than W.
+Warning: Ps = 0 is less than W.
+Vgs: Missing value, assumed 0V @ DC
+Vds: Missing value, assumed 0V @ DC
+.step vgs=-1.8
+.step vgs=-1.6
+.step vgs=-1.4
+.step vgs=-1.2
+.step vgs=-1
+.step vgs=-0.8
+.step vgs=-0.6
+.step vgs=-0.4
+.step vgs=-0.2
+.OP point found by inspection.
+.step vgs=0
+
+Date: Thu Mar 16 15:09:33 2023
+Total elapsed time: 0.077 seconds.
+
+tnom = 27
+temp = 70
+method = trap
+totiter = 758
+traniter = 0
+tranpoints = 0
+accept = 0
+rejected = 0
+matrix size = 4
+fillins = 0
+solver = Normal
+Matrix Compiler1: 118 bytes object code size  0.1/0.0/[0.0]
+Matrix Compiler2:      20 opcodes  0.1/[0.0]/0.0
+

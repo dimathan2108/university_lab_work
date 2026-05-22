@@ -1,0 +1,38 @@
+Circuit: *PMOS 0.35u I-D characteristics
+
+Model "pmos": Oxide thickness thinner than recommended for a level 3 MOSFET.
+Instance "m1": Length shorter than recommended for a level 3 MOSFET.
+Instance "m1": Width narrower than recommended for a level 3 MOSFET.
+Vgs: Missing value, assumed 0V @ DC
+Vds: Missing value, assumed 0V @ DC
+.step vgs=-3.3
+.step vgs=-3
+.step vgs=-2.7
+.step vgs=-2.4
+.step vgs=-2.1
+.step vgs=-1.8
+.step vgs=-1.5
+.step vgs=-1.2
+.step vgs=-0.9
+.step vgs=-0.6
+.step vgs=-0.3
+.OP point found by inspection.
+.step vgs=0
+
+Date: Thu Mar 16 14:18:56 2023
+Total elapsed time: 0.113 seconds.
+
+tnom = 27
+temp = 70
+method = trap
+totiter = 1646
+traniter = 0
+tranpoints = 0
+accept = 0
+rejected = 0
+matrix size = 4
+fillins = 0
+solver = Normal
+Matrix Compiler1:       7 opcodes  0.1/[0.0]/0.0
+Matrix Compiler2: 216 bytes object code size  0.0/0.1/[0.0]
+

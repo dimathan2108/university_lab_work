@@ -1,0 +1,64 @@
+#! /c/Source/iverilog-install/bin/vvp
+:ivl_version "12.0 (devel)" "(s20150603-1110-g18392a46)";
+:ivl_delay_selection "TYPICAL";
+:vpi_time_precision + 0;
+:vpi_module "D:\Sxoli\Proto_etos\Psifiaki\Verilog\iverilog\lib\ivl\system.vpi";
+:vpi_module "D:\Sxoli\Proto_etos\Psifiaki\Verilog\iverilog\lib\ivl\vhdl_sys.vpi";
+:vpi_module "D:\Sxoli\Proto_etos\Psifiaki\Verilog\iverilog\lib\ivl\vhdl_textio.vpi";
+:vpi_module "D:\Sxoli\Proto_etos\Psifiaki\Verilog\iverilog\lib\ivl\v2005_math.vpi";
+:vpi_module "D:\Sxoli\Proto_etos\Psifiaki\Verilog\iverilog\lib\ivl\va_math.vpi";
+S_0000020b9a699110 .scope module, "t_Which_gate_is" "t_Which_gate_is" 2 13;
+ .timescale 0 0;
+v0000020b9a69be60_0 .var "A", 0 0;
+v0000020b9a69bf00_0 .var "B", 0 0;
+v0000020b9a696820_0 .net "E", 0 0, L_0000020b9a8c98b0;  1 drivers
+S_0000020b9a69b6e0 .scope module, "dut" "Which_gate_is" 2 17, 2 1 0, S_0000020b9a699110;
+ .timescale 0 0;
+    .port_info 0 /INPUT 1 "A";
+    .port_info 1 /INPUT 1 "B";
+    .port_info 2 /OUTPUT 1 "E";
+L_0000020b9a696fb0 .functor NAND 1, v0000020b9a69be60_0, v0000020b9a69bf00_0, C4<1>, C4<1>;
+L_0000020b9a697110 .functor NAND 1, v0000020b9a69be60_0, L_0000020b9a696fb0, C4<1>, C4<1>;
+L_0000020b9a8c9840 .functor NAND 1, v0000020b9a69bf00_0, L_0000020b9a696fb0, C4<1>, C4<1>;
+L_0000020b9a8c98b0 .functor NAND 1, L_0000020b9a697110, L_0000020b9a8c9840, C4<1>, C4<1>;
+v0000020b9a69b870_0 .net "A", 0 0, v0000020b9a69be60_0;  1 drivers
+v0000020b9a69b910_0 .net "B", 0 0, v0000020b9a69bf00_0;  1 drivers
+v0000020b9a8862f0_0 .net "E", 0 0, L_0000020b9a8c98b0;  alias, 1 drivers
+v0000020b9a69bc80_0 .net "w1", 0 0, L_0000020b9a696fb0;  1 drivers
+v0000020b9a69bd20_0 .net "w2", 0 0, L_0000020b9a697110;  1 drivers
+v0000020b9a69bdc0_0 .net "w3", 0 0, L_0000020b9a8c9840;  1 drivers
+    .scope S_0000020b9a699110;
+T_0 ;
+    %vpi_call 2 21 "$dumpfile", "lab04.vcd" {0 0 0};
+    %vpi_call 2 22 "$dumpvars", 32'sb00000000000000000000000000000000, S_0000020b9a699110 {0 0 0};
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0000020b9a69be60_0, 0, 1;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0000020b9a69bf00_0, 0, 1;
+    %delay 30, 0;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0000020b9a69be60_0, 0, 1;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0000020b9a69bf00_0, 0, 1;
+    %delay 30, 0;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0000020b9a69be60_0, 0, 1;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0000020b9a69bf00_0, 0, 1;
+    %delay 30, 0;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0000020b9a69be60_0, 0, 1;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0000020b9a69bf00_0, 0, 1;
+    %end;
+    .thread T_0;
+    .scope S_0000020b9a699110;
+T_1 ;
+    %vpi_call 2 29 "$monitor", "A = %b, B = %b, E = %b", v0000020b9a69be60_0, v0000020b9a69bf00_0, v0000020b9a696820_0 {0 0 0};
+    %end;
+    .thread T_1;
+# The file index is used to find the file name in the following table.
+:file_names 3;
+    "N/A";
+    "<interactive>";
+    "Which_gate_is.v";

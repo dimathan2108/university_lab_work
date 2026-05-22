@@ -1,0 +1,12 @@
+*NMOS 0.18u I-D characteristics
+Vgs 1 0 DC 0
+Vds 2 0 DC 0
+M1 2 1 0 0 NMOS W=1u L=0.18u
+
+.INC "tsmc018.sp"
+.TEMP 27
+.DC Vds 0 1.8 0.05 Vgs 0 1.8 0.2
+.PROBE ID(M1)
+.END
+
+

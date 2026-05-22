@@ -1,0 +1,48 @@
+timestamp 1730903017
+version 8.2
+tech scmos
+style lambda=1.0(scna20_orb)
+scale 1000 1 100
+resistclasses 26670 59550 23860 19690 27260 2000000 49 26 2505830
+node "a_1_1#" 39 0 1 1 ndiff 176 54 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+node "a_n20_9#" 128 12220 -20 9 ndiff 344 98 0 0 0 0 0 0 0 0 0 0 352 184 0 0 0 0
+node "a_33_70#" 132 0 33 70 pdiff 0 0 720 116 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+node "out" 679 23688 -21 70 pdc 496 126 560 156 0 0 0 0 0 0 0 0 876 454 0 0 0 0
+node "a_n11_70#" 423 2820 -11 70 pdiff 0 0 820 174 0 0 0 0 0 0 0 0 134 90 0 0 0 0
+node "b_in" 1014 13462 -16 45 pc 0 0 0 0 182 180 0 0 0 0 0 0 24 20 0 0 0 0
+node "c_in" 2507 35619 -4 45 pc 0 0 0 0 436 432 0 0 0 0 0 0 251 168 0 0 0 0
+node "a_in" 2506 31248 9 45 pc 0 0 0 0 436 432 0 0 0 0 0 0 146 98 0 0 0 0
+node "gnd!" 121 0 -22 -20 pw 144 52 16 16 0 0 0 0 0 0 0 0 511 222 0 0 0 0
+node "vdd!" 4202 0 -22 69 nw 16 16 220 62 0 0 0 0 0 0 0 0 620 238 0 0 4558 278
+cap "c_in" "vdd!" 2388
+cap "a_n20_9#" "gnd!" 376
+cap "a_n20_9#" "b_in" 240
+cap "out" "gnd!" 10152
+cap "out" "b_in" 240
+cap "a_in" "c_in" 360
+cap "out" "vdd!" 376
+cap "a_n11_70#" "vdd!" 1410
+cap "b_in" "gnd!" 1194
+cap "a_n20_9#" "a_in" 480
+cap "b_in" "vdd!" 1194
+cap "a_n20_9#" "c_in" 240
+cap "out" "a_in" 480
+cap "out" "c_in" 480
+cap "a_n11_70#" "a_in" 180
+cap "a_in" "gnd!" 2388
+cap "a_n11_70#" "c_in" 180
+cap "c_in" "gnd!" 2388
+cap "a_in" "vdd!" 2388
+device mosfet nfet 51 1 52 2 2 16 "gnd!" "c_in" 4 0 "a_n20_9#" 16 0 "out" 16 0
+device mosfet nfet 31 1 32 2 2 16 "gnd!" "a_in" 4 0 "out" 16 0 "a_n20_9#" 16 0
+device mosfet nfet 12 1 13 2 2 16 "gnd!" "a_in" 4 0 "a_1_1#" 16 0 "out" 16 0
+device mosfet nfet -1 1 0 2 2 16 "gnd!" "c_in" 4 0 "gnd!" 16 0 "a_1_1#" 16 0
+device mosfet nfet -13 9 -12 10 2 8 "gnd!" "b_in" 4 0 "a_n20_9#" 8 0 "gnd!" 8 0
+device mosfet pfet 51 70 52 71 2 40 "vdd!" "c_in" 4 0 "a_33_70#" 40 0 "out" 40 0
+device mosfet pfet 31 70 32 71 2 40 "vdd!" "a_in" 4 0 "a_n11_70#" 40 0 "a_33_70#" 40 0
+device mosfet pfet 12 70 13 71 2 20 "vdd!" "a_in" 4 0 "vdd!" 20 0 "a_n11_70#" 20 0
+device mosfet pfet -1 70 0 71 2 20 "vdd!" "c_in" 4 0 "a_n11_70#" 20 0 "vdd!" 20 0
+device mosfet pfet -13 70 -12 71 2 20 "vdd!" "b_in" 4 0 "out" 20 0 "a_n11_70#" 20 0
+subcap "b_in" -1694
+subcap "c_in" -3012
+subcap "a_in" -3012

@@ -1,0 +1,38 @@
+#! /c/Source/iverilog-install/bin/vvp
+:ivl_version "12.0 (devel)" "(s20150603-1110-g18392a46)";
+:ivl_delay_selection "TYPICAL";
+:vpi_time_precision + 0;
+:vpi_module "D:\Sxoli\Proto_etos\Psifiaki\Verilog\iverilog\lib\ivl\system.vpi";
+:vpi_module "D:\Sxoli\Proto_etos\Psifiaki\Verilog\iverilog\lib\ivl\vhdl_sys.vpi";
+:vpi_module "D:\Sxoli\Proto_etos\Psifiaki\Verilog\iverilog\lib\ivl\vhdl_textio.vpi";
+:vpi_module "D:\Sxoli\Proto_etos\Psifiaki\Verilog\iverilog\lib\ivl\v2005_math.vpi";
+:vpi_module "D:\Sxoli\Proto_etos\Psifiaki\Verilog\iverilog\lib\ivl\va_math.vpi";
+S_000001c191eb6780 .scope module, "POS_Circuit_Boole1" "POS_Circuit_Boole1" 2 1;
+ .timescale 0 0;
+    .port_info 0 /INPUT 1 "A";
+    .port_info 1 /INPUT 1 "B";
+    .port_info 2 /INPUT 1 "C";
+    .port_info 3 /OUTPUT 1 "O";
+o000001c191f06fd8 .functor BUFZ 1, C4<z>; HiZ drive
+o000001c191f07008 .functor BUFZ 1, C4<z>; HiZ drive
+L_000001c191ebd8b0 .functor OR 1, o000001c191f06fd8, o000001c191f07008, C4<0>, C4<0>;
+o000001c191f07038 .functor BUFZ 1, C4<z>; HiZ drive
+L_000001c191ebd920 .functor OR 1, L_000001c191ebd8b0, o000001c191f07038, C4<0>, C4<0>;
+L_000001c191ebda30 .functor OR 1, L_000001c191ebd990, o000001c191f07008, C4<0>, C4<0>;
+L_000001c191ebdaa0 .functor OR 1, L_000001c191ebda30, o000001c191f07038, C4<0>, C4<0>;
+L_000001c191ebdb10 .functor AND 1, L_000001c191ebd920, L_000001c191ebdaa0, C4<1>, C4<1>;
+v000001c191eb7050_0 .net "A", 0 0, o000001c191f06fd8;  0 drivers
+v000001c191eb6910_0 .net "B", 0 0, o000001c191f07008;  0 drivers
+v000001c191eb69b0_0 .net "C", 0 0, o000001c191f07038;  0 drivers
+v000001c191eb6a50_0 .net "O", 0 0, L_000001c191ebdb10;  1 drivers
+v000001c191eb6af0_0 .net *"_ivl_1", 0 0, L_000001c191ebd8b0;  1 drivers
+v000001c191eb6b90_0 .net *"_ivl_3", 0 0, L_000001c191ebd920;  1 drivers
+v000001c191ebd640_0 .net *"_ivl_5", 0 0, L_000001c191ebd990;  1 drivers
+v000001c191ebd6e0_0 .net *"_ivl_7", 0 0, L_000001c191ebda30;  1 drivers
+v000001c191ebd780_0 .net *"_ivl_9", 0 0, L_000001c191ebdaa0;  1 drivers
+L_000001c191ebd990 .reduce/nor o000001c191f06fd8;
+# The file index is used to find the file name in the following table.
+:file_names 3;
+    "N/A";
+    "<interactive>";
+    "POS_3_3_Boole.v";

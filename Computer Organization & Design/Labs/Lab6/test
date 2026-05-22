@@ -1,0 +1,10 @@
+.text
+.globl main
+
+main:
+
+add $a0, $a0, $t2 
+add $a0, $a0, $v0
+sll $a0, $a0, 1 
+sllv $v0, $a0, $v1  
+slt $sp, $a0, $t1

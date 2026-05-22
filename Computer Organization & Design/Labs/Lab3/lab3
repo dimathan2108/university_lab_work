@@ -1,0 +1,199 @@
+.macro exit_program
+	li $v0, 10
+	syscall
+.end_macro
+
+.macro print_string (%x)
+	li $v0, 4
+	la $a0, %x
+	syscall
+.end_macro
+
+.macro print_int (%x)
+	li $v0, 1
+	move $a0, %x
+	syscall
+.end_macro
+
+.data
+numerical_string: .space 20
+ask_for_roman: .asciiz "\nGive roman numeral:"
+roman_numerals:	.asciiz "MDCLXVI"
+error_message: .asciiz	"\nInvalid roman numeral. Please try again:"
+final_result:	.asciiz "Decimal representation: "
+
+.text
+.globl my_main
+my_main:
+	#s0 = roman string address, s1 = string length
+	print_string(ask_for_roman)
+	get_roman_string:
+		li $v0, 8
+		la $a0, numerical_string
+		li $a1, 20
+		move $s0, $a0
+		syscall
+	
+		jal null_terminate
+		move $s1, $v1
+		li $v1, 0
+	
+		move $a0, $s0
+		jal check_roman
+		beq $v1, 1, convert_num
+		print_string(error_message)
+		j get_roman_string
+		
+		convert_num:
+			move $a0, $s0
+			move $t4, $s1
+			li $t5, 0
+			li $v1, 0
+			jal roman_to_decimal
+			
+			print_string(final_result)
+			print_int($v1)
+			exit_program
+
+
+#Function that replaces newline character in a string with null terminating character. Returns length of string
+null_terminate:
+li $t0, 0
+li $t1, 0
+	loop:
+		lbu $t1, numerical_string($t0)
+		beq $t1, '\n', replace_newline
+		addi $t0, $t0, 1
+		j loop		
+	replace_newline:
+		sb $zero, numerical_string($t0)
+		move $v1, $t0	#give string length to main
+		jr $ra
+
+#Function that checks if string is roman numerals
+check_roman:
+	addi $sp, $sp, -4
+	sw $ra, 0 ($sp)
+	
+	move $t0, $a0
+	lbu $t1, 0 ($t0)
+	
+	bnez $t1, check_roman_loop	#if we haven't reached end of string, check if roman digit
+	li $v1, 1
+	addi $sp, $sp, 4
+	jr $ra
+	
+	check_roman_loop:
+		lbu $t2, roman_numerals ($t3)	#load roman digit
+		beqz $t2, return_from_check	#if we've reached the end of the roman digit array, that means the character we compared in this loop doesn't match a roman digit, meaning we need to exit function
+		beq $t1, $t2, check_next	#if character matches a roman digit, we can call the function again, this time with the address showing the next character in order
+		addi $t3, $t3, 1
+		j check_roman_loop
+	check_next:
+		addi $a0, $a0, 1	#offsetting address for next call
+		li $t3, 0
+		jal check_roman
+	return_from_check:
+		lw $ra, 0 ($sp)
+		addi $sp, $sp, 4
+		li $t3, 0
+		jr $ra
+	
+#Function that converts roman numeral to integer	
+roman_to_decimal:
+	addi $sp, $sp, -8
+	sw $ra, 4 ($sp)
+	
+	move $t0, $a0
+	lbu $t1, 0 ($t0)	#load byte from roman string, check what roman digit it is
+	
+	#switch case
+	#t0 = current address in the string
+	#t1 = roman string digit
+	#t2 = check condition to see what roman digit it is
+	#The corresponding decimal number is then placed onto stack so it can be read when recursion ends
+	addi $t2, $t1, -77	#77 = M
+	bnez $t2, case_D
+	li $t1, 1000
+	sw $t1, 0 ($sp)
+	j convert_next
+	
+	case_D:
+	addi $t2, $t1, -68	#68 = D
+	bnez $t2, case_C
+	li $t1, 500
+	sw $t1, 0 ($sp)
+	j convert_next
+	
+	case_C:
+	addi $t2, $t1, -67	#67 = C
+	bnez $t2, case_L
+	li $t1, 100
+	sw $t1, 0 ($sp)
+	j convert_next
+	
+	case_L:
+	addi $t2, $t1, -76	#67 = L
+	bnez $t2, case_X
+	li $t1, 50
+	sw $t1, 0 ($sp)
+	j convert_next
+	
+	case_X:
+	addi $t2, $t1, -88	#88 = X
+	bnez $t2, case_V
+	li $t1, 10
+	sw $t1, 0 ($sp)
+	j convert_next
+	
+	case_V:
+	addi $t2, $t1, -86	#86 = V
+	bnez $t2, case_I
+	li $t1, 5
+	sw $t1, 0 ($sp)
+	j convert_next
+	
+	case_I:
+	addi $t2, $t1, -73	#73 = I
+	li $t1, 1
+	sw $t1, 0 ($sp)
+	j convert_next
+	
+	convert_next:	#recursion happens here, call function again with address showing at next offset
+		addi $t5, $t5, 1	#t4 = length of roman string
+		beq $t4, $t5, calculate_result
+		addi $a0, $a0, 1
+		jal roman_to_decimal
+	calculate_result:
+		lw $t0, 0 ($sp)
+		lw $ra, 4 ($sp)
+		addi $sp, $sp, 8
+
+		blt $t0, $t1, subtract	#compare current digit to the one following it. If it's larger, just add to final result. If smaller, subtract from total
+		add $v1, $t0, $v1
+		move $t1, $t0
+		jr $ra
+		subtract:
+			sub $v1, $v1, $t0
+			move $t1, $t0
+			jr $ra
+		
+		
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	

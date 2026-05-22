@@ -1,0 +1,43 @@
+timestamp 1730899951
+version 8.2
+tech scmos
+style lambda=1.0(scna20_orb)
+scale 1000 1 100
+resistclasses 26670 59550 23860 19690 27260 2000000 49 26 2505830
+node "a_n8_7#" 157 0 -8 7 ndiff 144 68 0 0 0 0 0 0 0 0 0 0 184 100 0 0 0 0
+node "a_13_55#" 199 0 13 55 pdiff 0 0 270 78 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+node "a_3_55#" 223 0 3 55 pdiff 0 0 240 76 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+node "out" 892 20868 -15 55 pdc 112 60 360 144 0 0 0 0 0 0 0 0 620 294 0 0 0 0
+node "d_in" 990 10130 22 4 p 0 0 0 0 178 176 0 0 0 0 0 0 24 20 0 0 0 0
+node "c_in" 990 10130 11 4 p 0 0 0 0 178 176 0 0 0 0 0 0 24 20 0 0 0 0
+node "a_in" 990 10130 -2 27 pc 0 0 0 0 178 176 0 0 0 0 0 0 24 20 0 0 0 0
+node "b_in" 990 10130 -13 27 pc 0 0 0 0 178 176 0 0 0 0 0 0 24 20 0 0 0 0
+node "gnd!" 96 0 -18 -13 pw 48 28 16 16 0 0 0 0 0 0 0 0 260 138 0 0 0 0
+node "vdd!" 3081 0 -16 53 nw 16 16 270 78 0 0 0 0 0 0 0 0 228 122 0 0 2107 184
+cap "d_in" "gnd!" 1432
+cap "vdd!" "c_in" 1432
+cap "c_in" "gnd!" 1432
+cap "b_in" "out" 300
+cap "out" "vdd!" 752
+cap "b_in" "vdd!" 1432
+cap "out" "gnd!" 376
+cap "a_in" "out" 300
+cap "b_in" "gnd!" 1432
+cap "out" "d_in" 540
+cap "a_n8_7#" "gnd!" 7144
+cap "a_in" "vdd!" 1432
+cap "vdd!" "d_in" 1432
+cap "out" "c_in" 540
+cap "a_in" "gnd!" 1432
+device mosfet nfet 22 7 23 8 2 8 "gnd!" "d_in" 4 0 "a_n8_7#" 8 0 "out" 8 0
+device mosfet nfet 11 7 12 8 2 8 "gnd!" "c_in" 4 0 "out" 8 0 "a_n8_7#" 8 0
+device mosfet nfet 1 7 2 8 2 8 "gnd!" "a_in" 4 0 "a_n8_7#" 8 0 "out" 8 0
+device mosfet nfet -10 7 -9 8 2 8 "gnd!" "b_in" 4 0 "gnd!" 8 0 "a_n8_7#" 8 0
+device mosfet pfet 22 55 23 56 2 30 "vdd!" "d_in" 4 0 "a_13_55#" 30 0 "out" 30 0
+device mosfet pfet 11 55 12 56 2 30 "vdd!" "c_in" 4 0 "a_3_55#" 30 0 "a_13_55#" 30 0
+device mosfet pfet 1 55 2 56 2 30 "vdd!" "a_in" 4 0 "vdd!" 30 0 "a_3_55#" 30 0
+device mosfet pfet -10 55 -9 56 2 30 "vdd!" "b_in" 4 0 "out" 30 0 "vdd!" 30 0
+subcap "d_in" -1456
+subcap "c_in" -1268
+subcap "a_in" -1268
+subcap "b_in" -1456

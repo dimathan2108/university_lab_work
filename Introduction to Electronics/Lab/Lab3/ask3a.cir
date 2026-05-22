@@ -1,0 +1,40 @@
+*Inverter propagation delay
+*Wp/Wn = KPn'/KPp' = 4.815
+
+*CMOS1
+M1 2 1 0 0 NMOS W=2u L=0.25u AD=10p AS=10p PD=12u PD=12u
+M2 2 1 3 3 PMOS W=9.63u L=0.25u AD=48.15p AS=48.15p PD=19.63u PS=19.63u
+
+*CMOS2
+M3 4 1 0 0 NMOS W=3.2u L=0.25u AD=16p AS=16p PD=13.2u PS=13.2u
+M4 4 1 3 3 PMOS W=15.408u L=0.25u AD=77.04p AS=77.04p PD=25.408u PS=25.408u
+
+*CMOS3
+M5 5 1 0 0 NMOS W=6u L=0.25u AD=30p AS=30p PD=16u PS=16u
+M6 5 1 3 3 PMOS W=28.89u L=0.25u AD=144.45p AS=144.45p PD=38.89u PS=38.89u
+
+*CMOS4
+M7 6 1 0 0 NMOS W=10u L=0.25u AD=50p AS=50p PD=20u PS=20u
+M8 6 1 3 3 PMOS W=48.15u L=0.25u AD=240.6p AS=240.6p PD=58.15u PS=58.15u
+
+*CMOS5
+M9 7 1 0 0 NMOS W=20u L=0.25u AD=100p AS=100p PD=30u PS=30u
+M10 7 1 3 3 PMOS W=96.3u L=0.25u AD=481.5p AS=481.5p PD=106.3u PS=106.3u
+
+Vdd 3 0 DC 2.5
+
+*External capacitances (wire + next transistor gate)
+CL1 2 0 0.1p
+CL2 4 0 0.1p
+CL3 5 0 0.1p
+CL4 6 0 0.1p
+CL5 7 0 0.1p
+
+Vin 1 0 PULSE (0 2.5 0 0.5n 0.5n 5n 10n)
+
+.inc "tsmc025.sp"
+.TRAN 0.001n 10n
+.PROBE V(1),V(2),V(4),V(5),V(6),V(7)
+.END
+
+

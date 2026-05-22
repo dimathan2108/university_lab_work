@@ -1,0 +1,45 @@
+timestamp 1730906407
+version 8.2
+tech scmos
+style lambda=1.0(scna20_orb)
+scale 1000 1 100
+resistclasses 26670 59550 23860 19690 27260 2000000 49 26 2505830
+node "a_1_n13#" 33 0 1 -13 ndiff 80 36 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+node "a_n23_n13#" 33 0 -23 -13 ndiff 80 36 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+node "out" 279 29892 -32 -13 ndiff 160 72 200 60 0 0 0 0 0 0 0 0 788 348 0 0 0 0
+node "a_n32_42#" 681 2444 -32 42 pdiff 0 0 600 180 0 0 0 0 0 0 0 0 306 182 0 0 0 0
+node "b_in" 942 11796 8 9 pc 0 0 0 0 170 168 0 0 0 0 0 0 24 20 0 0 0 0
+node "d_in" 942 11796 -4 9 pc 0 0 0 0 170 168 0 0 0 0 0 0 24 20 0 0 0 0
+node "c_in" 942 11796 -16 9 pc 0 0 0 0 170 168 0 0 0 0 0 0 24 20 0 0 0 0
+node "a_in" 942 11796 -28 9 pc 0 0 0 0 170 168 0 0 0 0 0 0 24 20 0 0 0 0
+node "gnd!" 93 0 -33 -26 pw 80 36 16 16 0 0 0 0 0 0 0 0 384 146 0 0 0 0
+node "vdd!" 4169 0 -33 40 nw 16 16 200 60 0 0 0 0 0 0 0 0 276 146 0 0 2318 198
+cap "b_in" "a_n32_42#" 180
+cap "d_in" "vdd!" 1432
+cap "c_in" "vdd!" 1432
+cap "gnd!" "a_in" 1194
+cap "out" "a_in" 600
+cap "vdd!" "out" 376
+cap "b_in" "vdd!" 1432
+cap "gnd!" "d_in" 1194
+cap "vdd!" "a_n32_42#" 8366
+cap "d_in" "out" 600
+cap "gnd!" "c_in" 1194
+cap "c_in" "out" 600
+cap "d_in" "a_n32_42#" 180
+cap "gnd!" "out" 376
+cap "gnd!" "b_in" 1194
+cap "vdd!" "a_in" 1432
+cap "b_in" "out" 600
+device mosfet nfet 11 -13 12 -12 2 8 "gnd!" "b_in" 4 0 "a_1_n13#" 8 0 "out" 8 0
+device mosfet nfet -1 -13 0 -12 2 8 "gnd!" "d_in" 4 0 "gnd!" 8 0 "a_1_n13#" 8 0
+device mosfet nfet -13 -13 -12 -12 2 8 "gnd!" "c_in" 4 0 "a_n23_n13#" 8 0 "gnd!" 8 0
+device mosfet nfet -25 -13 -24 -12 2 8 "gnd!" "a_in" 4 0 "out" 8 0 "a_n23_n13#" 8 0
+device mosfet pfet 11 42 12 43 2 20 "vdd!" "b_in" 4 0 "vdd!" 20 0 "a_n32_42#" 20 0
+device mosfet pfet -1 42 0 43 2 20 "vdd!" "d_in" 4 0 "a_n32_42#" 20 0 "vdd!" 20 0
+device mosfet pfet -13 42 -12 43 2 20 "vdd!" "c_in" 4 0 "out" 20 0 "a_n32_42#" 20 0
+device mosfet pfet -25 42 -24 43 2 20 "vdd!" "a_in" 4 0 "a_n32_42#" 20 0 "out" 20 0
+subcap "b_in" -1744
+subcap "d_in" -1744
+subcap "c_in" -1744
+subcap "a_in" -1932

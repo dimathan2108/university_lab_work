@@ -1,0 +1,43 @@
+Circuit: *Gate propagation delay
+
+Model "nmos": Oxide thickness thinner than recommended for a level 3 MOSFET.
+Model "pmos": Oxide thickness thinner than recommended for a level 3 MOSFET.
+Instance "m10": Length shorter than recommended for a level 3 MOSFET.
+Instance "m10": Width narrower than recommended for a level 3 MOSFET.
+Instance "m9": Length shorter than recommended for a level 3 MOSFET.
+Instance "m9": Width narrower than recommended for a level 3 MOSFET.
+Instance "m8": Length shorter than recommended for a level 3 MOSFET.
+Instance "m8": Width narrower than recommended for a level 3 MOSFET.
+Instance "m7": Length shorter than recommended for a level 3 MOSFET.
+Instance "m7": Width narrower than recommended for a level 3 MOSFET.
+Instance "m6": Length shorter than recommended for a level 3 MOSFET.
+Instance "m6": Width narrower than recommended for a level 3 MOSFET.
+Instance "m5": Length shorter than recommended for a level 3 MOSFET.
+Instance "m4": Length shorter than recommended for a level 3 MOSFET.
+Instance "m3": Length shorter than recommended for a level 3 MOSFET.
+Instance "m2": Length shorter than recommended for a level 3 MOSFET.
+Instance "m1": Length shorter than recommended for a level 3 MOSFET.
+Direct Newton iteration for .op point succeeded.
+Heightened Def Con from 1.01953e-015 to 1.40635e-011
+
+energy: INTEG(v(99)*i(vdd))=-5.79884e-012 FROM 0 TO 1.44e-008
+power: energy / 14.4e-009=-0.000402697
+
+
+Date: Fri May 26 17:40:54 2023
+Total elapsed time: 0.058 seconds.
+
+tnom = 27
+temp = 27
+method = modified trap
+totiter = 3116
+traniter = 3092
+tranpoints = 1384
+accept = 1292
+rejected = 93
+matrix size = 13
+fillins = 0
+solver = Normal
+Matrix Compiler1: 940 bytes object code size  0.2/0.1/[0.1]
+Matrix Compiler2: 1.29 KB object code size  0.1/0.1/[0.1]
+

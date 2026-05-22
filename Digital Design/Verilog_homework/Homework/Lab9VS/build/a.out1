@@ -1,0 +1,17 @@
+**** module/scope: t_D_latch
+     Flip-Flops   : 0
+     Logic Gates  : 0
+     LOG[13]: 1 unaccounted
+     LOG[14]: 1 unaccounted
+**** module/scope: t_D_latch.dut
+     Flip-Flops   : 0
+     Logic Gates  : 128
+     EQUALITY[32]: 2 units
+     LOG[13]: 1 unaccounted
+     LOG[14]: 1 unaccounted
+**** TOTALS
+     Flip-Flops   : 0
+     Logic Gates  : 128
+     EQUALITY[32]: 2 units
+     LOG[13]: 2 unaccounted
+     LOG[14]: 2 unaccounted

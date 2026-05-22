@@ -1,0 +1,11 @@
+*NMOS 0.35u I-D characteristics
+Vgs 1 0 DC 0
+Vds 2 0 DC 0
+M1 2 1 0 0 NMOS W=1u L=0.35u
+
+.INC "tsmc035.sp"
+.TEMP 27
+.DC Vds 0 3.3 0.05 Vgs 0 3.3 0.3
+.PROBE ID(M1)
+.END
+*VTO     = 0.5445549

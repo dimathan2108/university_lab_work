@@ -1,0 +1,92 @@
+#! /c/Source/iverilog-install/bin/vvp
+:ivl_version "12.0 (devel)" "(s20150603-1110-g18392a46)";
+:ivl_delay_selection "TYPICAL";
+:vpi_time_precision + 0;
+:vpi_module "D:\Sxoli\Proto_etos\Psifiaki\Verilog\iverilog\lib\ivl\system.vpi";
+:vpi_module "D:\Sxoli\Proto_etos\Psifiaki\Verilog\iverilog\lib\ivl\vhdl_sys.vpi";
+:vpi_module "D:\Sxoli\Proto_etos\Psifiaki\Verilog\iverilog\lib\ivl\vhdl_textio.vpi";
+:vpi_module "D:\Sxoli\Proto_etos\Psifiaki\Verilog\iverilog\lib\ivl\v2005_math.vpi";
+:vpi_module "D:\Sxoli\Proto_etos\Psifiaki\Verilog\iverilog\lib\ivl\va_math.vpi";
+S_000001bf4dd3e090 .scope module, "Expression_4_1" "Expression_4_1" 2 1;
+ .timescale 0 0;
+    .port_info 0 /INPUT 1 "A";
+    .port_info 1 /INPUT 1 "B";
+    .port_info 2 /INPUT 1 "C";
+    .port_info 3 /OUTPUT 1 "F";
+o000001bf4dc0afd8 .functor BUFZ 1, C4<z>; HiZ drive
+o000001bf4dc0b008 .functor BUFZ 1, C4<z>; HiZ drive
+L_000001bf4dd371b0/d .functor AND 1, o000001bf4dc0afd8, o000001bf4dc0b008, C4<1>, C4<1>;
+L_000001bf4dd371b0 .delay 1 (30,30,30) L_000001bf4dd371b0/d;
+o000001bf4dc0b038 .functor BUFZ 1, C4<z>; HiZ drive
+L_000001bf4dc060f0/d .functor NOT 1, o000001bf4dc0b038, C4<0>, C4<0>, C4<0>;
+L_000001bf4dc060f0 .delay 1 (10,10,10) L_000001bf4dc060f0/d;
+L_000001bf4dd36820/d .functor OR 1, L_000001bf4dd371b0, L_000001bf4dc060f0, C4<0>, C4<0>;
+L_000001bf4dd36820 .delay 1 (20,20,20) L_000001bf4dd36820/d;
+v000001bf4dd3b2b0_0 .net "A", 0 0, o000001bf4dc0afd8;  0 drivers
+v000001bf4dd3b670_0 .net "B", 0 0, o000001bf4dc0b008;  0 drivers
+v000001bf4dd3ac70_0 .net "C", 0 0, o000001bf4dc0b038;  0 drivers
+v000001bf4dd3b7b0_0 .net "F", 0 0, L_000001bf4dd36820;  1 drivers
+v000001bf4dd3b710_0 .net "w1", 0 0, L_000001bf4dd371b0;  1 drivers
+v000001bf4dd3b850_0 .net "w2", 0 0, L_000001bf4dc060f0;  1 drivers
+S_000001bf4dd3e220 .scope module, "Expression_4_2" "Expression_4_2" 2 11;
+ .timescale 0 0;
+    .port_info 0 /INPUT 1 "A";
+    .port_info 1 /INPUT 1 "B";
+    .port_info 2 /INPUT 1 "C";
+    .port_info 3 /INPUT 1 "D";
+    .port_info 4 /INPUT 1 "E";
+    .port_info 5 /OUTPUT 1 "F";
+o000001bf4dc0b1b8 .functor BUFZ 1, C4<z>; HiZ drive
+o000001bf4dc0b278 .functor BUFZ 1, C4<z>; HiZ drive
+L_000001bf4dc03400/d .functor NOR 1, o000001bf4dc0b1b8, o000001bf4dc0b278, C4<0>, C4<0>;
+L_000001bf4dc03400 .delay 1 (40,40,40) L_000001bf4dc03400/d;
+o000001bf4dc0b248 .functor BUFZ 1, C4<z>; HiZ drive
+L_000001bf4dc038d0/d .functor AND 1, L_000001bf4dc03400, o000001bf4dc0b248, C4<1>, C4<1>;
+L_000001bf4dc038d0 .delay 1 (30,30,30) L_000001bf4dc038d0/d;
+o000001bf4dc0b218 .functor BUFZ 1, C4<z>; HiZ drive
+L_000001bf4dc03470/d .functor NOT 1, o000001bf4dc0b218, C4<0>, C4<0>, C4<0>;
+L_000001bf4dc03470 .delay 1 (10,10,10) L_000001bf4dc03470/d;
+o000001bf4dc0b1e8 .functor BUFZ 1, C4<z>; HiZ drive
+L_000001bf4dc03320/d .functor AND 1, L_000001bf4dc03470, o000001bf4dc0b1e8, C4<1>, C4<1>;
+L_000001bf4dc03320 .delay 1 (30,30,30) L_000001bf4dc03320/d;
+L_000001bf4dc03630/d .functor OR 1, L_000001bf4dc038d0, L_000001bf4dc03320, C4<0>, C4<0>;
+L_000001bf4dc03630 .delay 1 (20,20,20) L_000001bf4dc03630/d;
+v000001bf4dd3aa90_0 .net "A", 0 0, o000001bf4dc0b1b8;  0 drivers
+v000001bf4dd3b8f0_0 .net "B", 0 0, o000001bf4dc0b1e8;  0 drivers
+v000001bf4dd3b210_0 .net "C", 0 0, o000001bf4dc0b218;  0 drivers
+v000001bf4dd3adb0_0 .net "D", 0 0, o000001bf4dc0b248;  0 drivers
+v000001bf4dd3ae50_0 .net "E", 0 0, o000001bf4dc0b278;  0 drivers
+v000001bf4dd3aef0_0 .net "F", 0 0, L_000001bf4dc03630;  1 drivers
+v000001bf4dd3af90_0 .net "w1", 0 0, L_000001bf4dc03400;  1 drivers
+v000001bf4dd3b030_0 .net "w2", 0 0, L_000001bf4dc038d0;  1 drivers
+v000001bf4dd3b0d0_0 .net "w3", 0 0, L_000001bf4dc03470;  1 drivers
+v000001bf4dd3b170_0 .net "w4", 0 0, L_000001bf4dc03320;  1 drivers
+S_000001bf4dd3e3b0 .scope module, "Expression_4_3" "Expression_4_3" 2 23;
+ .timescale 0 0;
+    .port_info 0 /INPUT 1 "A";
+    .port_info 1 /INPUT 1 "B";
+    .port_info 2 /INPUT 1 "C";
+    .port_info 3 /INPUT 1 "D";
+    .port_info 4 /OUTPUT 1 "F";
+o000001bf4dc0b4b8 .functor BUFZ 1, C4<z>; HiZ drive
+o000001bf4dc0b548 .functor BUFZ 1, C4<z>; HiZ drive
+L_000001bf4dc03710/d .functor NAND 1, o000001bf4dc0b4b8, o000001bf4dc0b548, C4<1>, C4<1>;
+L_000001bf4dc03710 .delay 1 (40,40,40) L_000001bf4dc03710/d;
+o000001bf4dc0b4e8 .functor BUFZ 1, C4<z>; HiZ drive
+o000001bf4dc0b518 .functor BUFZ 1, C4<z>; HiZ drive
+L_000001bf4dc03390/d .functor NOR 1, o000001bf4dc0b4e8, o000001bf4dc0b518, C4<0>, C4<0>;
+L_000001bf4dc03390 .delay 1 (40,40,40) L_000001bf4dc03390/d;
+L_000001bf4dc034e0/d .functor OR 1, L_000001bf4dc03710, L_000001bf4dc03390, C4<0>, C4<0>;
+L_000001bf4dc034e0 .delay 1 (20,20,20) L_000001bf4dc034e0/d;
+v000001bf4dc50480_0 .net "A", 0 0, o000001bf4dc0b4b8;  0 drivers
+v000001bf4dc4fee0_0 .net "B", 0 0, o000001bf4dc0b4e8;  0 drivers
+v000001bf4dc51240_0 .net "C", 0 0, o000001bf4dc0b518;  0 drivers
+v000001bf4dc51420_0 .net "D", 0 0, o000001bf4dc0b548;  0 drivers
+v000001bf4dc50a20_0 .net "F", 0 0, L_000001bf4dc034e0;  1 drivers
+v000001bf4dc50e80_0 .net "w1", 0 0, L_000001bf4dc03710;  1 drivers
+v000001bf4dc51740_0 .net "w2", 0 0, L_000001bf4dc03390;  1 drivers
+# The file index is used to find the file name in the following table.
+:file_names 3;
+    "N/A";
+    "<interactive>";
+    "Expressions_4.v";

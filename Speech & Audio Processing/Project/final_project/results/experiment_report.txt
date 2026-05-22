@@ -1,0 +1,11 @@
+Speaker Recognition Experiment Report
+====================================
+
+ 8 mixtures → Accuracy: 90.00%
+16 mixtures → Accuracy: 95.00%
+32 mixtures → Accuracy: 90.00%
+
+Best performance: 16 mixtures (95.00%)
+
+Interpretation:
+Increasing model complexity improves performance up to an optimal point, after which overfitting degrades generalization.

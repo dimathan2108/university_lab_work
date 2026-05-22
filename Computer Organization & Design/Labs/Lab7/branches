@@ -1,0 +1,13 @@
+.text
+.globl main
+
+main:
+
+label:
+add $3, $4, $2
+add $4, $4, $2
+bne $4, $3, label
+j labelk
+
+labelk:
+add $4, $4, $4

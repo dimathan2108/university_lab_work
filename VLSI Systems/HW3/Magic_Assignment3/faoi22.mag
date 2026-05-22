@@ -1,0 +1,121 @@
+magic
+tech scmos
+timestamp 1730906407
+<< pwell >>
+rect -33 -26 27 -4
+<< nwell >>
+rect -33 40 28 78
+<< polysilicon >>
+rect -25 62 -23 64
+rect -13 62 -11 64
+rect -1 62 1 64
+rect 11 62 13 64
+rect -25 13 -23 42
+rect -13 13 -11 42
+rect -1 13 1 42
+rect 11 13 13 42
+rect -24 9 -23 13
+rect -12 9 -11 13
+rect 0 9 1 13
+rect 12 9 13 13
+rect -25 -5 -23 9
+rect -13 -5 -11 9
+rect -1 -5 1 9
+rect 11 -5 13 9
+rect -25 -15 -23 -13
+rect -13 -15 -11 -13
+rect -1 -15 1 -13
+rect 11 -15 13 -13
+<< ndiffusion >>
+rect -32 -7 -25 -5
+rect -32 -11 -31 -7
+rect -27 -11 -25 -7
+rect -32 -13 -25 -11
+rect -23 -13 -13 -5
+rect -11 -9 -1 -5
+rect -11 -13 -8 -9
+rect -4 -13 -1 -9
+rect 1 -13 11 -5
+rect 13 -9 22 -5
+rect 13 -13 26 -9
+<< pdiffusion >>
+rect -28 58 -25 62
+rect -32 42 -25 58
+rect -23 46 -13 62
+rect -23 42 -20 46
+rect -16 42 -13 46
+rect -11 58 -8 62
+rect -4 58 -1 62
+rect -11 46 -1 58
+rect -11 42 -8 46
+rect -4 42 -1 46
+rect 1 58 4 62
+rect 8 58 11 62
+rect 1 42 11 58
+rect 13 46 26 62
+rect 13 42 18 46
+rect 22 42 26 46
+<< metal1 >>
+rect -32 73 -29 77
+rect -25 73 22 77
+rect -32 66 -4 70
+rect -32 62 -28 66
+rect -8 62 -4 66
+rect 4 62 8 73
+rect -20 35 -16 42
+rect -8 41 -4 42
+rect 18 41 22 42
+rect -8 38 22 41
+rect -32 29 26 35
+rect -30 9 -28 13
+rect -18 9 -16 13
+rect -6 9 -4 13
+rect 6 9 8 13
+rect 22 1 26 29
+rect -31 -3 26 1
+rect -31 -7 -27 -3
+rect 22 -5 26 -3
+rect -8 -18 -4 -13
+rect -32 -19 26 -18
+rect -32 -23 -26 -19
+rect -22 -23 26 -19
+rect -32 -24 26 -23
+<< ntransistor >>
+rect -25 -13 -23 -5
+rect -13 -13 -11 -5
+rect -1 -13 1 -5
+rect 11 -13 13 -5
+<< ptransistor >>
+rect -25 42 -23 62
+rect -13 42 -11 62
+rect -1 42 1 62
+rect 11 42 13 62
+<< polycontact >>
+rect -28 9 -24 13
+rect -16 9 -12 13
+rect -4 9 0 13
+rect 8 9 12 13
+<< ndcontact >>
+rect -31 -11 -27 -7
+rect -8 -13 -4 -9
+rect 22 -9 26 -5
+<< pdcontact >>
+rect -32 58 -28 62
+rect -20 42 -16 46
+rect -8 58 -4 62
+rect -8 42 -4 46
+rect 4 58 8 62
+rect 18 42 22 46
+<< psubstratepcontact >>
+rect -26 -23 -22 -19
+<< nsubstratencontact >>
+rect -29 73 -25 77
+<< labels >>
+rlabel metal1 -29 11 -29 11 3 a_in
+rlabel metal1 -17 11 -17 11 1 c_in
+rlabel metal1 -5 11 -5 11 1 d_in
+rlabel metal1 7 11 7 11 1 b_in
+rlabel metal1 21 32 21 32 7 out
+rlabel metal1 -3 -21 -3 -21 1 gnd!
+rlabel metal1 -7 75 -7 75 5 vdd!
+<< end >>

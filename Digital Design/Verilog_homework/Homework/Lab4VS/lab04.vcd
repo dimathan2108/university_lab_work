@@ -1,0 +1,47 @@
+$date
+	Wed Nov 10 21:53:03 2021
+$end
+$version
+	Icarus Verilog
+$end
+$timescale
+	1s
+$end
+$scope module t_Which_gate_is $end
+$var wire 1 ! E $end
+$var reg 1 " A $end
+$var reg 1 # B $end
+$scope module dut $end
+$var wire 1 " A $end
+$var wire 1 # B $end
+$var wire 1 ! E $end
+$var wire 1 $ w1 $end
+$var wire 1 % w2 $end
+$var wire 1 & w3 $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+#0
+$dumpvars
+1&
+1%
+1$
+0#
+0"
+0!
+$end
+#30
+1!
+0&
+1#
+#60
+1&
+0%
+0#
+1"
+#90
+0!
+1%
+0$
+1&
+1#

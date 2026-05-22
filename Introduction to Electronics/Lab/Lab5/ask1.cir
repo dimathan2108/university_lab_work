@@ -1,0 +1,22 @@
+Amplifier
+M1 1 98 0 0 NMOS W = 5u L = 0.25u
+M2 1 2 99 99 PMOS W = 24u L = 0.25u
+M3 2 2 99 99 PMOS W = 24u L = 0.25u
+
+Vdd 99 0 DC 2.5
+Vin 98 0 DC 0
+
+*Signal for initial approach (output is distorted)
+*Vin 98 0 SINE(0.523 0.024 1k)
+
+*Signal so output is stable
+*Vin 98 0 SINE(0.523 0.017 1k)
+
+Iref 2 0 100u
+
+*.OP
+.DC Vin 0 2.5 0.0001
+*.TRAN 0.001n 5ms
+*.PROBE V(1), Id(M1),Id(M2),Id(M3)
+.inc "tsmc025.sp"
+.END

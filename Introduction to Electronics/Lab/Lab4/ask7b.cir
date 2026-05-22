@@ -1,0 +1,36 @@
+*Gate propagation delay
+
+*Pull-up network
+*Node 6 is final output
+M1 4 1 99 99 PMOS W = 10u L = 0.25u AD = 50p AS = 50p PD = 20u PS = 20u
+M2 4 2 99 99 PMOS W = 10u L = 0.25u AD = 50p AS = 50p PD = 20u PS = 20u
+M3 5 2 4 99 PMOS W = 20u L = 0.25u AD = 100p AS = 100p PD = 30u PS = 30u
+M4 6 1 5 99 PMOS W = 20u L = 0.25u AD = 100p AS = 100p PD = 30u PS = 30u
+M5 6 3 4 99 PMOS W = 10u L = 0.25u AD = 50p AS = 50p PD = 20u PS = 20u
+
+*Pull-down network
+*Node 6 is final output
+M6 7 2 0 0 NMOS W = 2u L = 0.25u AD = 10p AS = 10p PD = 12u PS = 12u
+M7 6 1 7 0 NMOS W = 2u L = 0.25u AD = 10p AS = 10p PD = 12u PS = 12u
+M8 8 1 0 0 NMOS W = 2u L = 0.25u AD = 10p AS = 10p PD = 12u PS = 12u
+M9 8 2 0 0 NMOS W = 2u L = 0.25u AD = 10p AS = 10p PD = 12u PS = 12u
+M10 6 3 8 0 NMOS W = 2u L = 0.25u AD = 10p AS = 10p PD = 12u PS = 12u
+
+CLx 6 0 28f
+Vdd 99 0 DC 2.5
+
+VinA 1 0 PULSE (0 2.5 7.2n 1p 1p 7.2n 14.4n)
+*VinA 1 0 DC 0
+
+VinB 2 0 PULSE (0 2.5 3.6n 1p 1p 3.6n 7.2n)
+*VinB 2 0 DC 2.5
+
+VinC 3 0 PULSE (0 2.5 1.8n 1p 1p 1.8n 3.6n)
+*VinC 3 0 DC 0
+
+.inc "tsmc025.sp"
+.TRAN 0.001n 14.4n
+.PROBE V(1) V(2) V(3) V(6) V(99) I(Vdd)
+.MEASURE TRAN energy INTEG V(99)*I(Vdd)
+.MEASURE power param energy / 14.4e-009
+.END

@@ -1,0 +1,28 @@
+Circuit: Ask2
+
+Model "nmos": Oxide thickness thinner than recommended for a level 3 MOSFET.
+WARNING: Node 1 is floating.
+
+WARNING: Less than two connections to node 98.  This node is used by RSIG.
+Instance "m1": Length shorter than recommended for a level 3 MOSFET.
+No AC stimulus found:
+     Set the value of a current or voltage source to "AC 1."
+     to make it behave as a signal generator for AC analysis.
+Direct Newton iteration for .op point succeeded.
+
+Date: Thu Oct 03 14:47:55 2024
+Total elapsed time: 0.444 seconds.
+
+tnom = 27
+temp = 27
+method = trap
+totiter = 6
+traniter = 0
+tranpoints = 0
+accept = 0
+rejected = 0
+matrix size = 8
+fillins = 0
+solver = Normal
+Matrix Compiler1:      23 opcodes
+Matrix Compiler2: 608 bytes object code size

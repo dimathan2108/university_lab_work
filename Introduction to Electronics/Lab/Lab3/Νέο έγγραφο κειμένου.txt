@@ -1,0 +1,32 @@
+*Fanout-of-4 (FO4) inverter delay (for a realistic inverter)
+.SUBCKT inv 1 2 99 PARAMS: Wn=1u Wp=5u
+M1 2 1 0 0 NMOS W={Wn} L=0.25u AD={Wn*5u} AS={Wn*5u} PD={Wn+10u} PS={Wn+10u}
+M2 2 1 99 99 PMOS W={Wp} L=0.25u AD={Wp*5u} AS={Wp*5u} PD={Wp+10u} PS={Wp+10u}
+.ENDS
+
+.SUBCKT Cwire_RCmodel 1 5 PARAMS: Lwire=5000u Rwire=0.075 Cwire=0.1f
+R1 1 2 {Rwire*Lwire}
+C1 2 0 {Cwire*Lwire}
+R2 2 3 {Rwire*Lwire}
+C2 3 0 {Cwire*Lwire}
+R3 3 4 {Rwire*Lwire}
+C3 4 0 {Cwire*Lwire}
+R4 4 5 {Rwire*Lwire}
+C4 5 0 {Cwire*Lwire}
+.ENDS
+
+X1 1 2 99 inv PARAMS: Wn=1u Wp=5u
+X2 2 3 99 inv PARAMS: Wn=4u Wp=20u
+X3 3 4 99 inv PARAMS: Wn=16u Wp=80u
+X4 4 5 Cwire_RCmodel PARAMS: Lwire=5000u Rwire=0.075 Cwire=0.1f
+X5 5 6 99 inv PARAMS: Wn=64u Wp=320u
+
+Vdd 99 0 DC 2.5
+Vin 1 0 PULSE 0 2.5 0p 1p 1p 5n 10n
+
+
+.INC "tsmc025.sp"
+.TEMP 70
+.TRAN 1p 10n
+.PROBE V(3) V(4) V(5)
+.END

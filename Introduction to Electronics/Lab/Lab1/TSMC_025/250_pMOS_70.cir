@@ -1,0 +1,12 @@
+*PMOS 0.25u I-D characteristics
+Vds 1 0
+Vgs 2 0
+M1 1 2 0 0 PMOS W = 1u, L = 0.25u
+
+.INC "tsmc025.sp"
+.TEMP 70
+.DC Vds -2.5 0 0.05 Vgs -2.5 0 0.5
+.PROBE ID(M1)
+.END
+
+

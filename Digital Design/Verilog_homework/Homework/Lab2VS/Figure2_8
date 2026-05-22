@@ -1,0 +1,32 @@
+#! /c/Source/iverilog-install/bin/vvp
+:ivl_version "12.0 (devel)" "(s20150603-1110-g18392a46)";
+:ivl_delay_selection "TYPICAL";
+:vpi_time_precision + 0;
+:vpi_module "D:\Sxoli\Proto_etos\Psifiaki\Verilog\iverilog\lib\ivl\system.vpi";
+:vpi_module "D:\Sxoli\Proto_etos\Psifiaki\Verilog\iverilog\lib\ivl\vhdl_sys.vpi";
+:vpi_module "D:\Sxoli\Proto_etos\Psifiaki\Verilog\iverilog\lib\ivl\vhdl_textio.vpi";
+:vpi_module "D:\Sxoli\Proto_etos\Psifiaki\Verilog\iverilog\lib\ivl\v2005_math.vpi";
+:vpi_module "D:\Sxoli\Proto_etos\Psifiaki\Verilog\iverilog\lib\ivl\va_math.vpi";
+S_0000015f86336750 .scope module, "Figure2_8" "Figure2_8" 2 1;
+ .timescale 0 0;
+    .port_info 0 /INPUT 1 "A";
+    .port_info 1 /INPUT 1 "B";
+    .port_info 2 /INPUT 1 "C";
+    .port_info 3 /OUTPUT 1 "D";
+o0000015f863f6f18 .functor BUFZ 1, C4<z>; HiZ drive
+o0000015f863f6f48 .functor BUFZ 1, C4<z>; HiZ drive
+L_0000015f8633d960 .functor OR 1, o0000015f863f6f18, o0000015f863f6f48, C4<0>, C4<0>;
+o0000015f863f6f78 .functor BUFZ 1, C4<z>; HiZ drive
+L_0000015f8633d9d0 .functor AND 1, o0000015f863f6f48, o0000015f863f6f78, C4<1>, C4<1>;
+L_0000015f8633da40 .functor AND 1, L_0000015f8633d960, L_0000015f8633d9d0, C4<1>, C4<1>;
+v0000015f863f6e70_0 .net "A", 0 0, o0000015f863f6f18;  0 drivers
+v0000015f863368e0_0 .net "B", 0 0, o0000015f863f6f48;  0 drivers
+v0000015f86336980_0 .net "C", 0 0, o0000015f863f6f78;  0 drivers
+v0000015f86336a20_0 .net "D", 0 0, L_0000015f8633da40;  1 drivers
+v0000015f86336ac0_0 .net "w1", 0 0, L_0000015f8633d960;  1 drivers
+v0000015f86336b60_0 .net "w2", 0 0, L_0000015f8633d9d0;  1 drivers
+# The file index is used to find the file name in the following table.
+:file_names 3;
+    "N/A";
+    "<interactive>";
+    "Figure2_8.v";

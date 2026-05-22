@@ -1,0 +1,53 @@
+*Interconnection delay analysis
+*Ctot = 0.356p, Rtot = 7.5k
+
+*N = 2, Rtot/2 = 3.75k, Ctot/2 = 0.178p
+R1 99 2 3.75k
+C1 2 0 0.178p
+R2 2 3 3.75k
+C2 3 0 0.178p
+
+*N = 3, Rtot/3 = 2.5k, Ctot/3 = 0.188p
+R3 98 4 2.5k
+C3 4 0 0.118p
+R4 4 5 2.5k
+C4 5 0 0.118p
+R5 5 6 2.5k
+C5 6 0 0.188p
+
+*N = 4, Rtot/4 = 1.875k, Ctot/4 = 0.089p
+R6 97 7 1.875k
+C6 7 0 0.089p
+R7 7 8 1.875k
+C7 8 0 0.089p
+R8 8 9 1.875k
+C8 9 0 0.089p
+R9 9 10 1.875k
+C9 10 0 0.089p
+
+*N = 5, Rtot/5 = 1.5k, Ctot/5 = 0.0712p
+R10 96 11 1.5k
+C10 11 0 0.0712p
+R11 11 12 1.5k
+C11 12 0 0.0712p
+R12 12 13 1.5k
+C12 13 0 0.0712p
+R13 13 14 1.5k
+C13 14 0 0.0712p
+R14 14 15 1.5k
+C14 15 0 0.0712p
+
+*Original example model N = 1
+R15 95 16 7.5k
+C15 16 0 0.356p
+
+*Completely separate circuits with different inputs
+Vin1 99 0 PULSE (0 3 20n 1p 1p 30n 80n)
+Vin2 98 0 PULSE (0 3 20n 1p 1p 30n 80n)
+Vin3 97 0 PULSE (0 3 20n 1p 1p 30n 80n)
+Vin4 96 0 PULSE (0 3 20n 1p 1p 30n 80n)
+Vin5 95 0 PULSE (0 3 20n 1p 1p 30n 80n)
+
+.TRAN 0.001n 80n
+.PROBE V(99) V(3) V(6) V(10) V(15) V(16)
+

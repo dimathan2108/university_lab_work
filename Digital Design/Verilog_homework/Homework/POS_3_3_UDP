@@ -1,0 +1,37 @@
+#! /c/Source/iverilog-install/bin/vvp
+:ivl_version "12.0 (devel)" "(s20150603-1110-g18392a46)";
+:ivl_delay_selection "TYPICAL";
+:vpi_time_precision + 0;
+:vpi_module "D:\Sxoli\Proto_etos\Psifiaki\Verilog\iverilog\lib\ivl\system.vpi";
+:vpi_module "D:\Sxoli\Proto_etos\Psifiaki\Verilog\iverilog\lib\ivl\vhdl_sys.vpi";
+:vpi_module "D:\Sxoli\Proto_etos\Psifiaki\Verilog\iverilog\lib\ivl\vhdl_textio.vpi";
+:vpi_module "D:\Sxoli\Proto_etos\Psifiaki\Verilog\iverilog\lib\ivl\v2005_math.vpi";
+:vpi_module "D:\Sxoli\Proto_etos\Psifiaki\Verilog\iverilog\lib\ivl\va_math.vpi";
+S_00000297d6d45450 .scope module, "POS_Circuit1" "POS_Circuit1" 2 18;
+ .timescale 0 0;
+    .port_info 0 /INPUT 1 "A";
+    .port_info 1 /INPUT 1 "B";
+    .port_info 2 /INPUT 1 "C";
+    .port_info 3 /OUTPUT 1 "O";
+UDP_POS_Circuit .udp/comb "POS_Circuit", 3
+ ,"0000"
+ ,"0011"
+ ,"0101"
+ ,"0111"
+ ,"1000"
+ ,"1011"
+ ,"1101"
+ ,"1111";
+o00000297d6d46f98 .functor BUFZ 1, C4<z>; HiZ drive
+o00000297d6d46fc8 .functor BUFZ 1, C4<z>; HiZ drive
+o00000297d6d46ff8 .functor BUFZ 1, C4<z>; HiZ drive
+L_00000297d6cfd1d0 .udp UDP_POS_Circuit, o00000297d6d46f98, o00000297d6d46fc8, o00000297d6d46ff8;
+v00000297d6d455e0_0 .net "A", 0 0, o00000297d6d46f98;  0 drivers
+v00000297d6d45680_0 .net "B", 0 0, o00000297d6d46fc8;  0 drivers
+v00000297d6d45720_0 .net "C", 0 0, o00000297d6d46ff8;  0 drivers
+v00000297d6cfd130_0 .net "O", 0 0, L_00000297d6cfd1d0;  1 drivers
+# The file index is used to find the file name in the following table.
+:file_names 3;
+    "N/A";
+    "<interactive>";
+    "POS_3_3_UDP.v";

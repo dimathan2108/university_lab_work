@@ -1,0 +1,40 @@
+#Program that checks if a user-given integer is a power of two
+
+.data
+power_of_two: .asciiz "\nNumber is a power of two\n"
+not_power_of_two: .asciiz "\nNumber is not a power of two\n"
+
+.text
+.globl my_main
+
+my_main:
+
+outer_loop:
+	li $v0, 5
+	syscall
+	move $t0, $v0
+	li $v0, 4
+	bltz $t0, exit	#if user inputs negative value, exit program
+	beq $t0, 0, not_power #special case where value is 0 (even number but not a power of two)
+	beq $t0, 1, is_power  #special cases where value is 1 (odd number but a power of two)
+	inner_loop: 
+		rem $t1, $t0, 2	#check if number is even with mod operator
+		beq $t1, 1, not_power
+		div $t1, $t0, 2	#keep dividing with two until we reach quotient 1 (remainder 0)	#NOTE: chose a divide check over mod check because we need to divide anyways to get new value for next repetition
+		beq $t1, 1, is_power
+		move $t0, $t1	#fix value in register t0 for next repetition
+		j inner_loop
+		
+not_power:
+la $a0, not_power_of_two
+syscall
+j outer_loop
+
+is_power:
+la $a0, power_of_two
+syscall
+j outer_loop
+
+exit:
+li $v0, 10
+syscall

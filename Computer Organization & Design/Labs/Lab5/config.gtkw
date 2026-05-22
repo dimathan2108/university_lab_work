@@ -1,0 +1,117 @@
+[*]
+[*] GTKWave Analyzer v3.3.100 (w)1999-2019 BSI
+[*] Thu Nov 17 12:36:04 2022
+[*]
+[dumpfile] "D:\Sxoli\2o_etos\Organwsh_HY\Labs\Lab5\cpu_tb.vcd"
+[dumpfile_mtime] "Thu Nov 17 12:29:26 2022"
+[dumpfile_size] 20403
+[savefile] "D:\Sxoli\2o_etos\Organwsh_HY\Labs\Lab5\config.gtkw"
+[timestart] 0
+[size] 1920 1017
+[pos] -1 -1
+*-12.129562 34000 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+[treeopen] cpu_tb.
+[treeopen] cpu_tb.cpu.
+[sst_width] 197
+[signals_width] 267
+[sst_expanded] 1
+[sst_vpaned_height] 300
+@28
+cpu_tb.clock
+@200
+-Datapath signals
+@22
+cpu_tb.cpu.control_unit.opcode_instr[5:0]
+@28
+cpu_tb.cpu.control_unit.branch_beq
+cpu_tb.cpu.control_unit.branch_bne
+cpu_tb.cpu.control_unit.mem_read
+cpu_tb.cpu.control_unit.mem_write
+cpu_tb.cpu.control_unit.mem_to_reg
+cpu_tb.cpu.control_unit.reg_destination
+cpu_tb.cpu.control_unit.reg_write
+cpu_tb.cpu.control_unit.ALUsrc
+cpu_tb.cpu.control_unit.ALUop[1:0]
+@200
+-Program counter
+@28
+cpu_tb.cpu.program_counter.clock
+@22
+cpu_tb.cpu.program_counter.current_PC[31:0]
+cpu_tb.cpu.program_counter.PC_new[31:0]
+@200
+-Instructions
+@22
+cpu_tb.cpu.IMem.addr[31:0]
+cpu_tb.cpu.IMem.dout[31:0]
+@200
+-Regfile
+@22
+cpu_tb.cpu.regs.raA[4:0]
+cpu_tb.cpu.regs.raB[4:0]
+cpu_tb.cpu.regs.wa[4:0]
+cpu_tb.cpu.regs.wd[31:0]
+cpu_tb.cpu.regs.rdA[31:0]
+cpu_tb.cpu.regs.rdB[31:0]
+@200
+-ALU
+@22
+cpu_tb.cpu.alu.inA[31:0]
+cpu_tb.cpu.alu.inB[31:0]
+cpu_tb.cpu.alu.op[3:0]
+cpu_tb.cpu.alu.out[31:0]
+@28
+cpu_tb.cpu.alu.zero
+@200
+-Main memory
+@22
+cpu_tb.cpu.main_mem.addr[31:0]
+cpu_tb.cpu.main_mem.din[31:0]
+cpu_tb.cpu.main_mem.dout[31:0]
+@28
+cpu_tb.cpu.main_mem.clock
+@200
+-Branching
+@28
+cpu_tb.set_branch_condition.branch_beq
+cpu_tb.set_branch_condition.branch_bne
+cpu_tb.set_branch_condition.zero
+@29
+cpu_tb.set_branch_condition.checked_branch
+@200
+-Registers 
+@22
+cpu_tb.cpu.regs.\all_registers[0][31:0]
+cpu_tb.cpu.regs.\all_registers[1][31:0]
+cpu_tb.cpu.regs.\all_registers[2][31:0]
+cpu_tb.cpu.regs.\all_registers[3][31:0]
+cpu_tb.cpu.regs.\all_registers[4][31:0]
+cpu_tb.cpu.regs.\all_registers[5][31:0]
+cpu_tb.cpu.regs.\all_registers[6][31:0]
+cpu_tb.cpu.regs.\all_registers[7][31:0]
+cpu_tb.cpu.regs.\all_registers[8][31:0]
+cpu_tb.cpu.regs.\all_registers[9][31:0]
+cpu_tb.cpu.regs.\all_registers[10][31:0]
+cpu_tb.cpu.regs.\all_registers[11][31:0]
+cpu_tb.cpu.regs.\all_registers[12][31:0]
+cpu_tb.cpu.regs.\all_registers[13][31:0]
+cpu_tb.cpu.regs.\all_registers[14][31:0]
+cpu_tb.cpu.regs.\all_registers[15][31:0]
+cpu_tb.cpu.regs.\all_registers[16][31:0]
+cpu_tb.cpu.regs.\all_registers[17][31:0]
+cpu_tb.cpu.regs.\all_registers[18][31:0]
+cpu_tb.cpu.regs.\all_registers[19][31:0]
+cpu_tb.cpu.regs.\all_registers[20][31:0]
+cpu_tb.cpu.regs.\all_registers[21][31:0]
+cpu_tb.cpu.regs.\all_registers[22][31:0]
+cpu_tb.cpu.regs.\all_registers[23][31:0]
+cpu_tb.cpu.regs.\all_registers[24][31:0]
+cpu_tb.cpu.regs.\all_registers[25][31:0]
+cpu_tb.cpu.regs.\all_registers[26][31:0]
+cpu_tb.cpu.regs.\all_registers[27][31:0]
+cpu_tb.cpu.regs.\all_registers[28][31:0]
+cpu_tb.cpu.regs.\all_registers[29][31:0]
+cpu_tb.cpu.regs.\all_registers[30][31:0]
+cpu_tb.cpu.regs.\all_registers[31][31:0]
+[pattern_trace] 1
+[pattern_trace] 0

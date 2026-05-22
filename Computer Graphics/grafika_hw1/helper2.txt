@@ -1,0 +1,70 @@
+calculate slope m.
+if abs(m) < 1  {
+	if (x0 > x1) swap points
+RGB_delta = RGB1 – RGB0 / steps
+	x = x0, y = y0
+	draw(x,y) with RGB0 val
+	d = x1 – x0
+	c = y0 – y1
+	if (y0 < y1)  {
+		sum = 2c + d
+		draw(x,y)
+		while (x < x1) {
+			if ( sum < 0) {
+				sum += 2d
+				y++
+			}
+			else  {sum += 2c}
+		x++
+		RGB_val += RGB_delta
+		draw(x,y)
+		}
+	else {
+sum = 2c - d
+		draw(x,y)
+		while (x < x1) {
+			if ( sum >= 0) {
+				sum += 2c - 2d
+				y--
+			}
+else  {sum += 2c}
+		x++
+		RGB_val += RGB_delta
+		draw(x,y)
+		}
+}
+else if abs(m) > 1  {
+if (y0 > y1) swap points
+	x = x0, y = y0
+RGB_delta = RGB1 – RGB0 / steps
+	draw(x,y) with RGBstart val
+	d = x1 – x0
+	c = y0 – y1
+	if (x0 < x1)  {
+		sum = c + 2d
+		draw(x,y)
+		while (y < y1) {
+			if ( sum >= 0) {
+				sum += 2c + 2d
+				x++
+			}
+			else { sum += 2d}
+		y++
+		RGB_val += RGB_delta
+		draw(x,y)
+		}
+	else {
+sum = 2d - c
+		draw(x,y)
+		while (y < y1) {
+			if ( sum >= 0) {
+				sum += 2d – 2c
+				x--
+			}
+			else { sum += 2d}
+		y++
+		RGB_val += RGB_delta
+		draw(x,y)
+		}
+}
+

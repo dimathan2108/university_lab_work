@@ -1,0 +1,39 @@
+Circuit: *Gate propagation delay
+
+Model "nmos": Oxide thickness thinner than recommended for a level 3 MOSFET.
+Model "pmos": Oxide thickness thinner than recommended for a level 3 MOSFET.
+Instance "m10": Length shorter than recommended for a level 3 MOSFET.
+Instance "m10": Width narrower than recommended for a level 3 MOSFET.
+Instance "m9": Length shorter than recommended for a level 3 MOSFET.
+Instance "m9": Width narrower than recommended for a level 3 MOSFET.
+Instance "m8": Length shorter than recommended for a level 3 MOSFET.
+Instance "m8": Width narrower than recommended for a level 3 MOSFET.
+Instance "m7": Length shorter than recommended for a level 3 MOSFET.
+Instance "m7": Width narrower than recommended for a level 3 MOSFET.
+Instance "m6": Length shorter than recommended for a level 3 MOSFET.
+Instance "m6": Width narrower than recommended for a level 3 MOSFET.
+Instance "m5": Length shorter than recommended for a level 3 MOSFET.
+Instance "m4": Length shorter than recommended for a level 3 MOSFET.
+Instance "m3": Length shorter than recommended for a level 3 MOSFET.
+Instance "m2": Length shorter than recommended for a level 3 MOSFET.
+Instance "m1": Length shorter than recommended for a level 3 MOSFET.
+Direct Newton iteration for .op point succeeded.
+Changing Tseed to 9.76562e-016
+
+Date: Wed Nov 06 17:13:50 2024
+Total elapsed time: 0.235 seconds.
+
+tnom = 27
+temp = 27
+method = modified trap
+totiter = 2175
+traniter = 2151
+tranpoints = 1063
+accept = 1058
+rejected = 4
+matrix size = 13
+fillins = 0
+solver = Normal
+Matrix Compiler1: 940 bytes object code size  0.3/0.1/[0.1]
+Matrix Compiler2: 1.29 KB object code size  0.1/0.1/[0.1]
+

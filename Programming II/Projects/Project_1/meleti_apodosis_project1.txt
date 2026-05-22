@@ -1,0 +1,155 @@
+Sorting database with 1.000 entries:
+-->Sorted: 999
+-->Unsorted: 245.706
+-->Reverse sorted: 499.500
+
+Sorting database with 10.000 entries:
+-->Sorted: 9999
+-->Unsorted: 24.941.702
+-->Reverse sorted: 49.995.000
+
+Sorting database with 100.000 entries:
+-->Sorted: 99.999
+-->Unsorted: 2.502.743.039
+-->Reverse sorted: 4.999.950.000
+
+Find student in database with 1.000 entries(50-1.000, 50 increments, last value for entry that doesn't exist):
+-->Sorted: 50-1.000 
+$16
+$20
+$18
+$18
+$4
+$16
+$20
+$18
+$18
+$2
+$16
+$20
+$18
+$18
+$4
+$16
+$20
+$18
+$20
+$20
+$10			
+
+-->Unsorted:
+$158
+$923
+$313
+$947
+$216
+$712
+$554
+$178
+$12
+$279
+$945
+$518
+$488
+$126
+$81
+$862
+$666
+$295
+$281
+$198
+$1000
+
+Find student in database with 10.000 entries (500-10.000, 500 increments, last value for entry that doesn't exist):
+-->Sorted:
+$26
+$22
+$24
+$28
+$4
+$26
+$22
+$24
+$28
+$2
+$26
+$22
+$24
+$28
+$4
+$26
+$22
+$24
+$28
+$28
+$14
+
+-->Unsorted:
+$4449
+$9516
+$779
+$6544
+$2647
+$6723
+$860
+$5690
+$4771
+$6628
+$5885
+$2876
+$4735
+$9144
+$5197
+$5484
+$902
+$4770
+$2271
+$5555
+$10000
+
+Find student in database with 100.000 entries (5.000 - 100.000, 5000 increments, last value for entry that doesn't exist):
+-->Sorted:
+$30
+$32
+$34
+$32
+$4
+$30
+$32
+$34
+$32
+$2
+$30
+$32
+$34
+$32
+$4
+$30
+$32
+$34
+$32
+$34
+$17
+
+-->Unsorted:
+$11772
+$7763
+$4850
+$1491
+$78930
+$90537
+$51285
+$17860
+$92318
+$93223
+$6556
+$9933
+$31686
+$89262
+$71247
+$83738
+$26469
+$12581
+$39418
+$37703
+$100000
